@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare landing page - STACKLY</title>
+    <meta name="description" content="Providing compassionate and comprehensive healthcare for you and your family. Your Health, Our Priority.">
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=2">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="page-scroll-indicator"></div>
+    </div>
+
+    <!-- Main Outer Wrapper -->
+    <div class="site-wrapper" id="page-wrapper-container">
+        
+        <!-- Full-Bleed Hero Background Image (Exact design asset from screenshot) -->
+        <div class="hero-background-image" id="hero-bg-img" data-parallax-speed="0.015" aria-hidden="true"></div>
+
+        <!-- Floating Pill-Shaped Navbar Header -->
+        <header class="navbar-wrapper reveal-fade">
+            <div class="navbar-pill" id="navbar-pill-element">
+                <a href="#" class="navbar-brand" id="stackly-logo-home">
+                    <!-- Brand Logo Image (logo black.webp) -->
+                    <img src="../assets/home/logo black.webp" alt="STACKLY Logo" class="brand-logo-img">
+                </a>
+                
+                <nav class="navbar-links" id="main-nav-links">
+                    <a href="#home" class="nav-item active" id="nav-item-home">Home</a>
+                    <a href="about.html" class="nav-item" id="nav-item-about">About us</a>
+                    <a href="service.html" class="nav-item" id="nav-item-services">Service</a>
+                    <a href="blog.html" class="nav-item" id="nav-item-blog">Blog</a>
+                    <a href="contact.html" class="nav-item" id="nav-item-contact">Contact</a>
+                    <!-- Mobile Nav Actions -->
+                    <div class="mobile-nav-actions">
+                        <a href="login.html" class="btn-login">Login</a>
+                        <a href="signup.html" class="btn-signup">Signup</a>
+                    </div>
+                </nav>
+
+                <div class="navbar-actions">
+                    <a href="login.html" class="btn-login" id="btn-navbar-login">Login</a>
+                    <a href="signup.html" class="btn-signup" id="btn-navbar-signup">Signup</a>
+                    
+                    <button class="menu-hamburger" id="nav-menu-hamburger" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-container" id="hero-section-trigger">
+            <!-- Blurry Glowing Heart behind the text card (exact screenshot design) -->
+            <div class="glowing-heart-behind-card" id="heart-glow-bg" data-parallax-speed="0.015">
+                <svg viewBox="0 0 100 100" fill="#9DE4CC" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 85 C 50 85, 12 55, 12 32 A 20 20 0 0 1 50 20 A 20 20 0 0 1 88 32 C 88 55, 50 85, 50 85 Z" />
+                </svg>
+            </div>
+            
+            <div class="hero-layout" id="hero-layout-3d-frame">
+                
+                <!-- Hero Left: Content Card -->
+                <div class="hero-card-column">
+                    <div class="hero-text-card reveal-slide-up" id="hero-card-element">
+                        <h1 class="reveal-text delay-1" id="anim-headline">Your Health, <span class="text-green">Our Priority</span></h1>
+                        <h2 class="reveal-text delay-2" id="anim-subheadline">Quality Care for a <span class="text-green-light">Better Life</span></h2>
+                        <p class="reveal-text delay-3" id="anim-description">Providing compassionate and comprehensive healthcare for you and your family.</p>
+                        
+                        <div class="hero-button-group reveal-text delay-4" id="anim-buttons">
+                            <a href="404.html" class="btn-book" id="btn-hero-appointment">Book appoinment</a>
+                            <a href="404.html" class="btn-learn" id="btn-hero-learn">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Doctor Image -->
+                <div class="hero-image-column">
+                    <div class="doctor-image-wrapper reveal-image-right" id="doctor-img-container">
+                        <img src="../assets/home/b366b82ddb35c0bcd374d74e53492a186f086e64 (3).webp" alt="Smiling female doctor in white lab coat with arms crossed" class="doctor-img" id="interactive-doctor-img">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Statistics Section (Located Below Hero) -->
+        <section class="stats-section-container">
+            <div class="stats-card-wide reveal-scroll-up" id="statistics-card-bar">
+                <div class="stat-column">
+                    <div class="stat-number-wrapper">
+                        <span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span>
+                    </div>
+                    <p class="stat-label">Hospital partners</p>
+                </div>
+                
+                <div class="stat-column">
+                    <div class="stat-number-wrapper">
+                        <span class="stat-number" data-target="90">0</span><span class="stat-suffix">%</span>
+                    </div>
+                    <p class="stat-label">Client satisfaction</p>
+                </div>
+                
+                <div class="stat-column">
+                    <div class="stat-number-wrapper">
+                        <span class="stat-number" data-target="15">0</span><span class="stat-suffix"> Years</span>
+                    </div>
+                    <p class="stat-label">Experience</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wellness Section -->
+        <section class="wellness-section-container">
+            <div class="wellness-card reveal-scroll-up" id="wellness-card-bar">
+                <div class="wellness-content">
+                    <h2 class="wellness-title reveal-text delay-1" id="wellness-title-text">The best of health and wellness</h2>
+                    <p class="wellness-desc reveal-text delay-2" id="wellness-desc-text">We do the research so you don't have to. Stay in the know with the latest in health and wellness.</p>
+                    
+                    <form class="wellness-form reveal-text delay-3" id="wellness-email-form" action="404.html">
+                        <input type="email" class="wellness-input" placeholder="Enter your email" required id="wellness-email-input">
+                        <button type="submit" class="btn-join" id="btn-wellness-join">Join now</button>
+                    </form>
+                </div>
+                
+                <div class="wellness-image-container">
+                    <img src="../assets/home/6485b596270297e7208035a01abe0438fe996a74.webp" alt="Smiling female healthcare worker pointing fingers to the content" class="nurse-img" id="interactive-nurse-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Healthline Tools Section -->
+        <section class="tools-section-container" id="tools-section-trigger">
+            
+            <!-- Floating Background Image (Gemini Generated Image) with parallax drift (Full Bleed) -->
+            <div class="tools-bg-image-wrapper" id="tools-bg-img" data-parallax-speed="0.012" aria-hidden="true"></div>
+            
+            <!-- Inner Centered Content Wrapper -->
+            <div class="tools-inner-content">
+                <!-- Animated Gradient Heading -->
+                <div class="section-header reveal-scroll-up">
+                    <span class="section-tagline">HEALTHCARE ECOSYSTEM</span>
+                    <h2 class="animated-gradient-heading">Smart Healthline Tools</h2>
+                    <div class="heading-line-decor"></div>
+                </div>
+
+                <!-- Row 1: Healthy Eating (Large) & Recipe/Macro/Calorie Stack (Small) -->
+                <div class="tools-row row-1">
+                    <!-- Large Card: Healthy Eating -->
+                    <div class="tool-card-large reveal-right-to-left delay-1" id="food-tool-card">
+                        <div class="tool-card-content">
+                            <h3 class="tool-card-title">Healthy eating, simplified</h3>
+                            <p class="tool-card-desc">Take charge of your nutrition with guidance on meal planning, diets, supplements, and more from our dietitians and nutritionists.</p>
+                            <a href="404.html" class="btn-tool-visit">Visit Nutrition Hub</a>
+                        </div>
+                        <div class="tool-card-image-wrap">
+                            <img src="../assets/home/d0f4d9454b0baa39dc8ec682528b0bc443803c13.webp" alt="Healthy plate of food with rice, chicken, vegetables" class="tool-large-img">
+                        </div>
+                    </div>
+
+                    <!-- Right Stack: 3 Small Cards -->
+                    <div class="tool-card-stack reveal-right-to-left delay-2">
+                        <!-- Card 1 -->
+                        <div class="tool-card-small">
+                            <div class="tool-small-text">
+                                <h4 class="tool-small-title">Recipe Hub</h4>
+                                <p class="tool-small-desc">Try 400+ recipes for different dietary preferences</p>
+                            </div>
+                            <a href="404.html" class="tool-small-arrow" aria-label="Go to Recipe Hub">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="tool-card-small">
+                            <div class="tool-small-text">
+                                <h4 class="tool-small-title">Macronutrient Calculator</h4>
+                                <p class="tool-small-desc">Calculate your daily carb, protein, and fat goals</p>
+                            </div>
+                            <a href="404.html" class="tool-small-arrow" aria-label="Go to Macronutrient Calculator">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="tool-card-small">
+                            <div class="tool-small-text">
+                                <h4 class="tool-small-title">Calorie Calculator</h4>
+                                <p class="tool-small-desc">Learn how many calories you need for your weight goals</p>
+                            </div>
+                            <a href="404.html" class="tool-small-arrow" aria-label="Go to Calorie Calculator">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Pill/GLP-1/FindCare Stack (Small) & Drug Directory (Large) -->
+                <div class="tools-row row-2">
+                    <!-- Left Stack: 3 Small Cards -->
+                    <div class="tool-card-stack reveal-right-to-left delay-3">
+                        <!-- Card 1 -->
+                        <div class="tool-card-small">
+                            <div class="tool-small-text">
+                                <h4 class="tool-small-title">Pill Identifier</h4>
+                                <p class="tool-small-desc">Identify an unknown tablet or capsule</p>
+                            </div>
+                            <a href="404.html" class="tool-small-arrow" aria-label="Go to Pill Identifier">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="tool-card-small">
+                            <div class="tool-small-text">
+                                <h4 class="tool-small-title">GLP-1 Resource</h4>
+                                <p class="tool-small-desc">Compare places to buy Ozempic online</p>
+                            </div>
+                            <a href="404.html" class="tool-small-arrow" aria-label="Go to GLP-1 Resource">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="tool-card-small">
+                            <div class="tool-small-text">
+                                <h4 class="tool-small-title">FindCare</h4>
+                                <p class="tool-small-desc">Find local doctors who accept your insurance</p>
+                            </div>
+                            <a href="404.html" class="tool-small-arrow" aria-label="Go to FindCare">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Large Card: Drug Directory -->
+                    <div class="tool-card-large reveal-right-to-left delay-4" id="drug-tool-card">
+                        <div class="tool-card-content">
+                            <h3 class="tool-card-title">Drug Directory: A to Z</h3>
+                            <p class="tool-card-desc">Learn everything you need to know about specific prescriptions and over-the-counter medications.</p>
+                            <a href="404.html" class="btn-tool-visit">Search drugs</a>
+                        </div>
+                        <div class="tool-card-image-wrap">
+                            <img src="../assets/home/df244bdeeaa12d76cfc4e2ecb677b89206287b2c.webp" alt="Prescription medication pill bottles A to Z" class="tool-large-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== Medical Device Solutions Section (Auto-Scrolling Carousel) ===== -->
+        <section class="devices-section" id="devices-section-trigger">
+
+            <!-- Section Header -->
+            <div class="devices-header reveal-scroll-up">
+                <span class="devices-tagline">INNOVATION IN HEALTHCARE</span>
+
+                <!-- Animated Split Heading -->
+                <h2 class="devices-heading">
+                    <span class="devices-heading-line1">Advanced Medical</span>
+                    <span class="devices-heading-line2">Device <span class="devices-heading-accent">Solutions</span></span>
+                </h2>
+                <div class="devices-heading-bar"></div>
+                <p class="devices-subtext">Cutting-edge technology powering the future of patient care, diagnostics, and surgical precision.</p>
+            </div>
+
+            <!-- Infinite Auto-Scroll Track Wrapper -->
+            <div class="devices-carousel-wrapper" id="devices-carousel-wrapper">
+                <div class="devices-track" id="devices-track">
+
+                    <!-- ===== Card Set 1 (original) ===== -->
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_b666c039.webp" alt="Patient Monitoring Systems" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Patient Monitoring Systems</h3>
+                            <p class="device-card-desc">Advanced ICU and critical care monitoring systems ensuring real-time patient data tracking.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/1c4ac6c7199563f390d3b3de099162b954a5527a.webp" alt="Diagnostic Imaging Devices" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Diagnostic &amp; Imaging Devices</h3>
+                            <p class="device-card-desc">Precision ultrasound, X-ray, and laboratory diagnostic equipment for accurate results.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/bed85d4487160f22e41a9e6177e048e919660e74.webp" alt="Surgical ICU Equipment" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Surgical &amp; ICU Equipment</h3>
+                            <p class="device-card-desc">High-performance surgical systems and ICU life-support equipment built for safety.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_1f255f2.webp" alt="Neurology Brain Mapping" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Neurology &amp; Brain Mapping</h3>
+                            <p class="device-card-desc">State-of-the-art neural imaging and brain mapping tools for advanced neurological diagnostics.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_b666c039.webp" alt="Rehabilitation Technology" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Rehabilitation Technology</h3>
+                            <p class="device-card-desc">Smart physiotherapy and rehabilitation systems designed to accelerate patient recovery.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/1c4ac6c7199563f390d3b3de099162b954a5527a.webp" alt="Advanced Lab Solutions" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Advanced Lab Solutions</h3>
+                            <p class="device-card-desc">Automated laboratory systems for efficient sample processing and genomics research.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/bed85d4487160f22e41a9e6177e048e919660e74.webp" alt="Emergency Response Systems" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Emergency Response Systems</h3>
+                            <p class="device-card-desc">Life-critical emergency care devices engineered for rapid deployment and reliable performance.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_1f255f2.webp" alt="Precision Medicine Technology" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Precision Medicine Tech</h3>
+                            <p class="device-card-desc">AI-powered precision medicine devices for personalized treatment planning and outcomes.</p>
+                        </div>
+                    </div>
+
+                    <!-- ===== Card Set 2 (duplicate for seamless infinite loop) ===== -->
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_b666c039.webp" alt="Patient Monitoring Systems" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Patient Monitoring Systems</h3>
+                            <p class="device-card-desc">Advanced ICU and critical care monitoring systems ensuring real-time patient data tracking.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/1c4ac6c7199563f390d3b3de099162b954a5527a.webp" alt="Diagnostic Imaging Devices" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Diagnostic &amp; Imaging Devices</h3>
+                            <p class="device-card-desc">Precision ultrasound, X-ray, and laboratory diagnostic equipment for accurate results.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/bed85d4487160f22e41a9e6177e048e919660e74.webp" alt="Surgical ICU Equipment" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Surgical &amp; ICU Equipment</h3>
+                            <p class="device-card-desc">High-performance surgical systems and ICU life-support equipment built for safety.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_1f255f2.webp" alt="Neurology Brain Mapping" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Neurology &amp; Brain Mapping</h3>
+                            <p class="device-card-desc">State-of-the-art neural imaging and brain mapping tools for advanced neurological diagnostics.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_b666c039.webp" alt="Rehabilitation Technology" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Rehabilitation Technology</h3>
+                            <p class="device-card-desc">Smart physiotherapy and rehabilitation systems designed to accelerate patient recovery.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/1c4ac6c7199563f390d3b3de099162b954a5527a.webp" alt="Advanced Lab Solutions" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Advanced Lab Solutions</h3>
+                            <p class="device-card-desc">Automated laboratory systems for efficient sample processing and genomics research.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/bed85d4487160f22e41a9e6177e048e919660e74.webp" alt="Emergency Response Systems" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Emergency Response Systems</h3>
+                            <p class="device-card-desc">Life-critical emergency care devices engineered for rapid deployment and reliable performance.</p>
+                        </div>
+                    </div>
+
+                    <div class="device-card" aria-hidden="true">
+                        <div class="device-card-img-wrap">
+                            <img src="../assets/home/image_1f255f2.webp" alt="Precision Medicine Technology" class="device-card-img">
+                            <div class="device-card-img-overlay"></div>
+                        </div>
+                        <div class="device-card-body">
+                            <h3 class="device-card-title">Precision Medicine Tech</h3>
+                            <p class="device-card-desc">AI-powered precision medicine devices for personalized treatment planning and outcomes.</p>
+                        </div>
+                    </div>
+
+                </div><!-- end .devices-track -->
+            </div><!-- end .devices-carousel-wrapper -->
+
+        </section>
+
+        <!-- ===== Recommended Reads Section ===== -->
+        <section class="reads-section" id="reads-section-trigger">
+
+            <!-- Animated Background Blobs -->
+            <div class="reads-animated-bg">
+                <div class="reads-blob reads-blob-1"></div>
+                <div class="reads-blob reads-blob-2"></div>
+                <div class="reads-blob reads-blob-3"></div>
+            </div>
+
+            <!-- Section Header -->
+            <div class="reads-header reveal-scroll-up" id="reads-header">
+                <span class="reads-tagline">HEALTH & WELLNESS INSIGHTS</span>
+                <h2 class="reads-heading">
+                    <span class="reads-word reads-word-1">Recommended</span>
+                    <span class="reads-word reads-word-2"> <span class="reads-word-accent">Reads</span></span>
+                </h2>
+                <div class="reads-heading-underline"></div>
+                <p class="reads-subtext">Curated articles handpicked by our medical team to keep you informed and inspired on your health journey.</p>
+            </div>
+
+            <!-- Filter Tab Row -->
+            <div class="reads-tabs-wrapper" id="reads-tabs-wrapper">
+                <div class="reads-tabs">
+                    <button class="reads-tab active" data-filter="all" id="tab-top-reads">Top reads</button>
+                    <button class="reads-tab" data-filter="fitness" id="tab-fitness">Fitness</button>
+                    <button class="reads-tab" data-filter="mental" id="tab-mental">Mental Well-Being</button>
+                    <button class="reads-tab" data-filter="product" id="tab-product">Product Reviews</button>
+                    <button class="reads-tab" data-filter="recipes" id="tab-recipes">Recipes</button>
+                    <button class="reads-tab" data-filter="skin" id="tab-skin">Skin Care</button>
+                </div>
+            </div>
+
+            <!-- Article Grid -->
+            <div class="reads-grid-wrapper">
+                <div class="reads-grid" id="reads-article-grid">
+
+                    <!-- FITNESS (2 cards) -->
+                    <article class="reads-card" data-category="fitness">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/84337b0609b92ad762d2a5d32cc8ba7c6830ef5d.webp" alt="Stair Climbing Exercise" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Fitness</span>
+                            <h3 class="reads-card-title">Yes, Stair Climbing and Housework Count as Exercise</h3>
+                            <p class="reads-card-excerpt">Everyday activities like climbing stairs and cleaning deliver meaningful cardiovascular benefits.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="reads-card" data-category="fitness">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/c80e41eaf983729cb458ead98ae642b3a72dc6fe.webp" alt="GLP-1 Weight Loss" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Fitness</span>
+                            <h3 class="reads-card-title">Patients Open Up About Their GLP-1 Weight Loss Journey</h3>
+                            <p class="reads-card-excerpt">Real stories from patients navigating the highs and lows of GLP-1 receptor agonist treatment plans.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+
+                    <!-- MENTAL WELL-BEING (2 cards) -->
+                    <article class="reads-card" data-category="mental">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/3640289ce547f880095e960c3778d5deae6453e6.webp" alt="Rare Tumors Surgery" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Mental Well-Being</span>
+                            <h3 class="reads-card-title">A Small Lump in Her Neck Led to 2 Rare Tumors and a 24-Hour Surgery</h3>
+                            <p class="reads-card-excerpt">A remarkable story on early detection, surgical innovation, and the road to full recovery.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="reads-card" data-category="mental">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/090921efa1158595dd1670f5984231b5bc9a0a47.webp" alt="Mindfulness for Better Sleep" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Mental Well-Being</span>
+                            <h3 class="reads-card-title">5 Mindfulness Techniques That Improve Sleep Quality</h3>
+                            <p class="reads-card-excerpt">Clinically-backed mindfulness practices that reduce anxiety and help you fall asleep faster each night.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+
+                    <!-- PRODUCT REVIEWS (2 cards) -->
+                    <article class="reads-card" data-category="product">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/a1846235eadb92b4d942c20db7b802b72bd5eae2.webp" alt="Best Pillows" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Product Reviews</span>
+                            <h3 class="reads-card-title">The 9 Best Pillows for All Types of Sleepers</h3>
+                            <p class="reads-card-excerpt">Our experts tested dozens of pillows to find the top performers for side, back, and stomach sleepers.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="reads-card" data-category="product">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/bed85d4487160f22e41a9e6177e048e919660e74.webp" alt="Medical Devices Review" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Product Reviews</span>
+                            <h3 class="reads-card-title">Best At-Home Health Monitoring Devices of 2025</h3>
+                            <p class="reads-card-excerpt">From blood pressure monitors to glucose trackers — we tested and ranked the most accurate devices available.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+
+                    <!-- RECIPES (2 cards) -->
+                    <article class="reads-card" data-category="recipes">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/3e283ada2a34b99e806b4aaa9aa807140d5d0d78.webp" alt="Diabetes-Friendly Grilling" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Recipes</span>
+                            <h3 class="reads-card-title">Diabetes-Friendly Recipe for Summer Grilling</h3>
+                            <p class="reads-card-excerpt">Delicious, low-glycemic meals designed for outdoor summer barbecues without compromising your health.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="reads-card" data-category="recipes">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/703ce054b2134382b422f8bc424a137076f2fc90.webp" alt="Heart Healthy Meals" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Recipes</span>
+                            <h3 class="reads-card-title">7 Heart-Healthy Meals You Can Make in Under 30 Minutes</h3>
+                            <p class="reads-card-excerpt">Quick, cardiologist-recommended recipes packed with nutrients that support a strong and healthy heart.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+
+                    <!-- SKIN CARE (2 cards) -->
+                    <article class="reads-card" data-category="skin">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/c0aff69036d1ca1cd5e2f527ba2aa2b5cd3f57bd.webp" alt="Glowing Skin Tips" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Skin Care</span>
+                            <h3 class="reads-card-title">Dermatologist-Approved Tips for Glowing, Healthy Skin</h3>
+                            <p class="reads-card-excerpt">Simple daily habits and key ingredients to protect and hydrate your skin barrier throughout the season.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="reads-card" data-category="skin">
+                        <div class="reads-card-img-wrap">
+                            <img src="../assets/home/b9362df4215502e58595433950907ac2739f619d.webp" alt="SPF Sunscreen Guide" class="reads-card-img">
+                            <div class="reads-card-img-shine"></div>
+                        </div>
+                        <div class="reads-card-content">
+                            <span class="reads-card-tag">Skin Care</span>
+                            <h3 class="reads-card-title">The Ultimate Guide to Choosing the Right SPF for Your Skin</h3>
+                            <p class="reads-card-excerpt">Everything you need to know about sunscreen ingredients, SPF ratings, and daily UV protection routines.</p>
+                            <a href="404.html" class="reads-card-link">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+
+                </div><!-- end .reads-grid -->
+            </div>
+
+        </section>
+
+        <!-- ===== Why Choose Us Section ===== -->
+        <section class="why-choose-section" id="why-choose-trigger">
+
+            <!-- Subtle hex pattern background -->
+            <div class="why-bg-pattern" aria-hidden="true"></div>
+
+            <div class="why-inner">
+
+                <!-- LEFT: Stacked image block -->
+                <div class="why-left reveal-scroll-up">
+                    <div class="why-img-stack">
+                        <img
+                            src="../assets/home/pexels-shkrabaanthony-6749773.webp"
+                            alt="Healthcare professional at work"
+                            class="why-main-img"
+                        >
+                        <!-- Floating Working Hours card -->
+                        <div class="why-hours-card">
+                            <div class="why-hours-glow" aria-hidden="true"></div>
+                            <div class="why-hours-header">
+                                <span class="why-hours-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 8V12L15 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                <span>Working Hours</span>
+                            </div>
+                            <ul class="why-hours-list">
+                                <li><span>Mon – Fri</span><span>9AM – 6PM</span></li>
+                                <li><span>Saturday</span><span>10AM – 5PM</span></li>
+                                <li><span>Sunday</span><span class="why-closed">Closed</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Content -->
+                <div class="why-right">
+
+                    <!-- Header -->
+                    <div class="why-header reveal-scroll-up">
+                        <span class="why-tagline">
+                            <span class="why-tagline-dot"></span>
+                            Why Choose Us
+                        </span>
+                        <h2 class="why-heading">
+                            Setting the standard for<br>
+                            compassionate &amp; <span class="why-heading-accent">precise care</span>
+                        </h2>
+                        <p class="why-desc">
+                            Through evidence-based medicine, certified professionals, and patient-first
+                            thinking, we deliver outcomes that genuinely improve lives.
+                        </p>
+                    </div>
+
+                    <!-- Features + inset image row -->
+                    <div class="why-features-row reveal-scroll-up">
+
+                        <!-- Feature list -->
+                        <div class="why-features-list">
+                            <div class="why-feature">
+                                <span class="why-feature-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="#6EAC7D" stroke-width="2"/>
+                                        <path d="M7 12L10 15L17 8" stroke="#6EAC7D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3>Experienced Medical Team</h3>
+                                    <p>Our board-certified physicians and specialists bring decades of combined clinical expertise.</p>
+                                </div>
+                            </div>
+                            <div class="why-feature">
+                                <span class="why-feature-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="#6EAC7D" stroke-width="2"/>
+                                        <path d="M7 12L10 15L17 8" stroke="#6EAC7D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3>Accuracy &amp; Patient Safety</h3>
+                                    <p>Validated protocols and advanced diagnostics ensure reliable, reproducible results every time.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inset image -->
+                        <div class="why-inset-img">
+                            <img src="../assets/home/pexels-kindelmedia-8326314.webp" alt="Medical facility interior">
+                        </div>
+
+                    </div>
+
+                    <!-- Footer: CTA + doctor profile -->
+                    <div class="why-footer reveal-scroll-up">
+                        <a href="404.html" class="why-btn">
+                            Learn More
+                            <span class="why-btn-icon">
+                                <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
+                                    <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <div class="why-profile">
+                            <img src="../assets/home/pexels-cottonbro-5867737.webp" alt="Chief Medical Officer" class="why-profile-img">
+                            <div>
+                                <h4>Dr. Sarah Mitchell</h4>
+                                <p>Chief Medical Officer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- end .why-right -->
+            </div><!-- end .why-inner -->
+        </section>
+
+        <!-- ===== Our Achievements Section ===== -->
+        <section class="achiev-section" id="achiev-trigger">
+
+            <!-- Floating decorative blobs -->
+            <div class="achiev-blob achiev-blob-1" aria-hidden="true"></div>
+            <div class="achiev-blob achiev-blob-2" aria-hidden="true"></div>
+
+            <div class="achiev-inner">
+
+                <!-- Section header -->
+                <div class="achiev-header reveal-scroll-up">
+                    <span class="achiev-tagline">
+                        <span class="achiev-tagline-dot"></span>
+                        Our Achievement
+                    </span>
+                    <h2 class="achiev-heading">Awards &amp; recognition<br>for healthcare <span class="achiev-heading-accent">excellence</span></h2>
+                </div>
+
+                <!-- Main content grid -->
+                <div class="achiev-grid">
+
+                    <!-- LEFT: Interactive display card -->
+                    <div class="achiev-display reveal-scroll-up" id="achievDisplay">
+
+                        <!-- Main photo -->
+                        <div class="achiev-photo-wrap">
+                            <img
+                                src="../assets/home/1c4ac6c7199563f390d3b3de099162b954a5527a.webp"
+                                alt="Award ceremony"
+                                class="achiev-photo"
+                                id="achievPhoto"
+                            >
+                            <!-- Overlay pill -->
+                            <div class="achiev-photo-pill">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                                <span id="achievPillYear">1999</span>
+                            </div>
+                        </div>
+
+                        <!-- Info card overlapping the photo -->
+                        <div class="achiev-info-card">
+                            <div class="achiev-info-card-glow" aria-hidden="true"></div>
+                            <p class="achiev-outline-year" id="achievYear">1999</p>
+                            <div class="achiev-trophy-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="7"/>
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                                </svg>
+                            </div>
+                            <p class="achiev-info-desc" id="achievDesc">
+                                Recognised for our unwavering commitment to precision, safety, and excellence in patient care services.
+                            </p>
+                            <a href="404.html" class="achiev-know-more">Know More <i class="fa-solid fa-arrow-right" style="margin-left: 4px;"></i></a>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT: Interactive list -->
+                    <div class="achiev-list-col reveal-scroll-up">
+                        <p class="achiev-list-intro">
+                            We believe every patient deserves reliable, accurate, and timely care. Our mission drives us to pursue excellence every single day.
+                        </p>
+
+                        <div class="achiev-items" id="achievItems">
+
+                            <div class="achiev-item active" data-index="0">
+                                <span class="achiev-item-year">1999</span>
+                                <div class="achiev-item-body">
+                                    <h3>Best Healthcare Provider</h3>
+                                    <p>Awarded for outstanding commitment to patient care and medical excellence.</p>
+                                </div>
+                                <span class="achiev-item-arrow">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                            </div>
+
+                            <div class="achiev-item" data-index="1">
+                                <span class="achiev-item-year">2005</span>
+                                <div class="achiev-item-body">
+                                    <h3>Technology Innovation Award</h3>
+                                    <p>Recognised for integrating cutting-edge diagnostics and digital health tools.</p>
+                                </div>
+                                <span class="achiev-item-arrow">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                            </div>
+
+                            <div class="achiev-item" data-index="2">
+                                <span class="achiev-item-year">2012</span>
+                                <div class="achiev-item-body">
+                                    <h3>Excellence in Patient Safety</h3>
+                                    <p>Three consecutive years rated highest for safety protocols and clinical outcomes.</p>
+                                </div>
+                                <span class="achiev-item-arrow">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                            </div>
+
+                            <div class="achiev-item" data-index="3">
+                                <span class="achiev-item-year">2020</span>
+                                <div class="achiev-item-body">
+                                    <h3>Best Community Health Partner</h3>
+                                    <p>Recognised by national health bodies for community outreach and preventive care.</p>
+                                </div>
+                                <span class="achiev-item-arrow">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div><!-- end .achiev-grid -->
+            </div><!-- end .achiev-inner -->
+        </section>
+
+        <!-- ===== Benefits & Features Section ===== -->
+        <section class="benefits-section" id="benefits-section-trigger">
+            <div class="benefits-inner">
+                
+                <!-- Section Header -->
+                <div class="benefits-header reveal-scroll-up">
+                    <span class="benefits-tagline">
+                        <span class="benefits-tagline-dot"></span>
+                        Key Advantages
+                    </span>
+                    <h2 class="benefits-heading">Why healthcare leaders<br>choose <span class="benefits-heading-accent">Stackly</span></h2>
+                </div>
+
+                <div class="benefits-grid">
+                    <!-- Benefit Card 1 -->
+                    <div class="benefit-wrap reveal-scroll-up delay-1">
+                        <div class="benefit-overlay">
+                            <div class="benefit-overlay-content">
+                                <span class="benefit-tag">PRECISION</span>
+                                <h3>Precision Medical Tech</h3>
+                            </div>
+                            <div class="benefit-image-content"
+                                style="background-image: url('../assets/home/asian-scientists-working-vaccine-creation.webp');">
+                            </div>
+                            <div class="benefit-dots">
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                            </div>
+                        </div>
+                        <div class="benefit-text-reveal">
+                            <ul class="checkmark-list-mini">
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Innovative Solutions
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Advanced Diagnostics
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Neural Accuracy
+                                </li>
+                            </ul>
+                            <p>Our diagnostic and laboratory systems provide microscopic accuracy for demanding clinical environments.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit Card 2 -->
+                    <div class="benefit-wrap reveal-scroll-up delay-2">
+                        <div class="benefit-overlay">
+                            <div class="benefit-overlay-content">
+                                <span class="benefit-tag">CARE</span>
+                                <h3>Patient-Centric Design</h3>
+                            </div>
+                            <div class="benefit-image-content"
+                                style="background-image: url('../assets/home/pexels-cottonbro-5867737.webp');">
+                            </div>
+                            <div class="benefit-dots">
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                            </div>
+                        </div>
+                        <div class="benefit-text-reveal">
+                            <ul class="checkmark-list-mini">
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Patient Centric
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Intuitive Care
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Holistic Safety
+                                </li>
+                            </ul>
+                            <p>We blend technology with clinical empathy to ensure a safe, supportive healing environment.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit Card 3 -->
+                    <div class="benefit-wrap reveal-scroll-up delay-3">
+                        <div class="benefit-overlay">
+                            <div class="benefit-overlay-content">
+                                <span class="benefit-tag">MODERN</span>
+                                <h3>Modern Connected Care</h3>
+                            </div>
+                            <div class="benefit-image-content"
+                                style="background-image: url('../assets/home/nurse-holding-tablet-computer-with-scientific-informations-while-chemist-using-microscope-with-chemical-test-tube-near.webp');">
+                            </div>
+                            <div class="benefit-dots">
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                            </div>
+                        </div>
+                        <div class="benefit-text-reveal">
+                            <ul class="checkmark-list-mini">
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Cloud Integrated
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Real-time Analytics
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Secure Privacy
+                                </li>
+                            </ul>
+                            <p>State-of-the-art critical care monitoring systems built for the future of digital health tracking.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit Card 4 -->
+                    <div class="benefit-wrap reveal-scroll-up delay-4">
+                        <div class="benefit-overlay">
+                            <div class="benefit-overlay-content">
+                                <span class="benefit-tag">INTELLIGENT</span>
+                                <h3>AI-Powered Systems</h3>
+                            </div>
+                            <div class="benefit-image-content"
+                                style="background-image: url('../assets/home/group-scientists-wearing-lab-coat-working-laboratory-while-examining-biochemistry-sample-test-tube-scientific-instruments.webp');">
+                            </div>
+                            <div class="benefit-dots">
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                                <div class="benefit-dot"></div>
+                            </div>
+                        </div>
+                        <div class="benefit-text-reveal">
+                            <ul class="checkmark-list-mini">
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Automated Workflows
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> AI-Assisted Detection
+                                </li>
+                                <li>
+                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg> Robotic Precision
+                                </li>
+                            </ul>
+                            <p>Integrating machine learning with lab automation to optimize throughput and diagnostics accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Strip -->
+                <div class="feature-strip reveal-scroll-up">
+                    <div class="feature-item-strip">
+                        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <div class="strip-text">
+                            <strong>Global Delivery</strong>
+                            <span>Secure medical transit</span>
+                        </div>
+                    </div>
+                    <div class="feature-item-strip">
+                        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                        <div class="strip-text">
+                            <strong>Flexible Financing</strong>
+                            <span>Custom leasing options</span>
+                        </div>
+                    </div>
+                    <div class="feature-item-strip">
+                        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <div class="strip-text">
+                            <strong>Partner Benefits</strong>
+                            <span>Clinic volume discounts</span>
+                        </div>
+                    </div>
+                    <div class="feature-item-strip">
+                        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <div class="strip-text">
+                            <strong>24/7 Support</strong>
+                            <span>On-call clinical assistance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Our Medical Experts Section ===== -->
+        <section class="experts-section" id="experts-section-trigger">
+            
+            <!-- Animated Custom Background -->
+            <div class="experts-animated-bg">
+                <div class="cross-shape cross-1"></div>
+                <div class="cross-shape cross-2"></div>
+                <div class="cross-shape cross-3"></div>
+                <div class="cross-shape cross-4"></div>
+                <div class="cross-shape cross-5"></div>
+            </div>
+
+            <!-- Section Header -->
+            <div class="experts-header reveal-scroll-up">
+                <span class="experts-tagline">Our Experts</span>
+                <h2 class="experts-heading">Our medical experts</h2>
+            </div>
+
+            <!-- Infinite Scroll Carousel -->
+            <div class="experts-carousel-wrapper">
+                <div class="experts-track">
+                    <!-- Original 6 Cards -->
+                    <!-- Card 1 -->
+                    <div class="expert-card">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/what-we-do-image.webp" alt="Medical Expert 1" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Jeni.L</h3>
+                        <p class="expert-role">Chief doctor</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="expert-card">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-cottonbro-5867737.webp" alt="Medical Expert 2" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Mery.K</h3>
+                        <p class="expert-role">Senior specialist</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="expert-card">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-kindelmedia-8326314.webp" alt="Medical Expert 3" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Martin.M</h3>
+                        <p class="expert-role">Chief doctor</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="expert-card">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-klaus-nielsen-6303775.webp" alt="Medical Expert 4" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Sarah.T</h3>
+                        <p class="expert-role">Neurologist</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="expert-card">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-shkrabaanthony-6749773.webp" alt="Medical Expert 5" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Kevin.P</h3>
+                        <p class="expert-role">Cardiologist</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="expert-card">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/b366b82ddb35c0bcd374d74e53492a186f086e64 (3).webp" alt="Medical Expert 6" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Anna.B</h3>
+                        <p class="expert-role">Pediatrician</p>
+                    </div>
+
+                    <!-- DUPLICATED 6 CARDS FOR INFINITE SCROLL -->
+                    <!-- Card 1 -->
+                    <div class="expert-card" aria-hidden="true">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/what-we-do-image.webp" alt="Medical Expert 1" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Jeni.L</h3>
+                        <p class="expert-role">Chief doctor</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="expert-card" aria-hidden="true">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-cottonbro-5867737.webp" alt="Medical Expert 2" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Mery.K</h3>
+                        <p class="expert-role">Senior specialist</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="expert-card" aria-hidden="true">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-kindelmedia-8326314.webp" alt="Medical Expert 3" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Martin.M</h3>
+                        <p class="expert-role">Chief doctor</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="expert-card" aria-hidden="true">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-klaus-nielsen-6303775.webp" alt="Medical Expert 4" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Sarah.T</h3>
+                        <p class="expert-role">Neurologist</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="expert-card" aria-hidden="true">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/pexels-shkrabaanthony-6749773.webp" alt="Medical Expert 5" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Kevin.P</h3>
+                        <p class="expert-role">Cardiologist</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="expert-card" aria-hidden="true">
+                        <div class="expert-img-border">
+                            <img src="../assets/home/b366b82ddb35c0bcd374d74e53492a186f086e64 (3).webp" alt="Medical Expert 6" class="expert-img">
+                        </div>
+                        <div class="expert-socials">
+                            <a href="404.html" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="404.html" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg></a>
+                        </div>
+                        <h3 class="expert-name">Dr. Anna.B</h3>
+                        <p class="expert-role">Pediatrician</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Testimonials Section ===== -->
+        <section class="testimonials-section" id="testimonials-section">
+            <div class="testimonials-bg"></div>
+            
+            <div class="testimonials-header reveal-scroll-up">
+                <span class="testimonials-tagline">TESTIMONIALS</span>
+                <h2 class="testimonials-heading">What Our Partners Say</h2>
+                <p class="testimonials-subheading">Trusted by leading clinicians and hospital administrators across the globe.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Card 1 -->
+                <div class="testimonial-card reveal-scroll-up">
+                    <div class="testimonial-top">
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                        </div>
+                        <span class="testimonial-org">ST. LUKE'S MEDICAL CENTER</span>
+                    </div>
+                    <p class="testimonial-quote">"Stackly's CardioScan 360 has transformed our ICU workflow. Diagnosis time dropped by 40% in the first month alone. It's the most reliable device we've ever used."</p>
+                    <hr class="testimonial-divider">
+                    <div class="testimonial-footer">
+                        <img src="../assets/home/b9362df4215502e58595433950907ac2739f619d.webp" alt="Dr. James Hoffman" class="testimonial-author-img">
+                        <div class="testimonial-author-info">
+                            <h4 class="testimonial-author-name">Dr. James Hoffman</h4>
+                            <p class="testimonial-author-role">Head of Cardiology<br><span>St. Luke's Medical Center</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="testimonial-card reveal-scroll-up delay-1">
+                    <div class="testimonial-top">
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                        </div>
+                        <span class="testimonial-org">APOLLO HOSPITALS GROUP</span>
+                    </div>
+                    <p class="testimonial-quote">"The after-sales support from Stackly is truly unmatched. Engineers were on-site within hours every single time we needed assistance. World-class service."</p>
+                    <hr class="testimonial-divider">
+                    <div class="testimonial-footer">
+                        <img src="../assets/home/bb50e4de384304e6ad62798f0e5b3c52b3cbd4e4.webp" alt="Dr. Priya Nair" class="testimonial-author-img">
+                        <div class="testimonial-author-info">
+                            <h4 class="testimonial-author-name">Dr. Priya Nair</h4>
+                            <p class="testimonial-author-role">Chief Medical Officer<br><span>Apollo Hospitals Group</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="testimonial-card reveal-scroll-up delay-2">
+                    <div class="testimonial-top">
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                        </div>
+                        <span class="testimonial-org">CLEVELAND CLINIC</span>
+                    </div>
+                    <p class="testimonial-quote">"An exceptional suite of tools. The integration with our existing EHR was seamless, reducing our data entry time drastically. Highly recommended."</p>
+                    <hr class="testimonial-divider">
+                    <div class="testimonial-footer">
+                        <img src="../assets/home/090921efa1158595dd1670f5984231b5bc9a0a47.webp" alt="Mark Johnson" class="testimonial-author-img">
+                        <div class="testimonial-author-info">
+                            <h4 class="testimonial-author-name">Mark Johnson</h4>
+                            <p class="testimonial-author-role">Operations Director<br><span>Cleveland Clinic</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="testimonial-card reveal-scroll-up delay-1">
+                    <div class="testimonial-top">
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                        </div>
+                        <span class="testimonial-org">MAYO CLINIC</span>
+                    </div>
+                    <p class="testimonial-quote">"The accuracy of the advanced diagnostics is second to none. We've seen a noticeable improvement in patient outcomes since adopting these solutions."</p>
+                    <hr class="testimonial-divider">
+                    <div class="testimonial-footer">
+                        <img src="../assets/home/b366b82ddb35c0bcd374d74e53492a186f086e64 (4).webp" alt="Dr. Sarah Lee" class="testimonial-author-img">
+                        <div class="testimonial-author-info">
+                            <h4 class="testimonial-author-name">Dr. Sarah Lee</h4>
+                            <p class="testimonial-author-role">Senior Neurologist<br><span>Mayo Clinic</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="testimonial-card reveal-scroll-up delay-2">
+                    <div class="testimonial-top">
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                        </div>
+                        <span class="testimonial-org">JOHNS HOPKINS</span>
+                    </div>
+                    <p class="testimonial-quote">"Unparalleled build quality and intuitive interfaces. The training required for our staff was minimal, and the ROI was evident within just three months."</p>
+                    <hr class="testimonial-divider">
+                    <div class="testimonial-footer">
+                        <img src="../assets/home/b9362df4215502e58595433950907ac2739f619d (1).webp" alt="Robert Chen" class="testimonial-author-img">
+                        <div class="testimonial-author-info">
+                            <h4 class="testimonial-author-name">Robert Chen</h4>
+                            <p class="testimonial-author-role">Purchasing Director<br><span>Johns Hopkins</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="testimonial-card reveal-scroll-up delay-3">
+                    <div class="testimonial-top">
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>
+                        </div>
+                        <span class="testimonial-org">MASS GENERAL HOSPITAL</span>
+                    </div>
+                    <p class="testimonial-quote">"From implementation to daily usage, the experience has been flawless. Our staff productivity has improved remarkably. An investment we're proud of every day."</p>
+                    <hr class="testimonial-divider">
+                    <div class="testimonial-footer">
+                        <img src="../assets/home/bb50e4de384304e6ad62798f0e5b3c52b3cbd4e4.webp" alt="Dr. Amanda Torres" class="testimonial-author-img">
+                        <div class="testimonial-author-info">
+                            <h4 class="testimonial-author-name">Dr. Amanda Torres</h4>
+                            <p class="testimonial-author-role">Chief of Surgery<br><span>Mass General Hospital</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA Banner Section ===== -->
+        <section class="cta-banner-section" id="cta-banner">
+            <div class="cta-card reveal-scroll-up">
+                <!-- Grid pattern overlay -->
+                <div class="cta-grid-overlay"></div>
+
+                <!-- Animated glow blobs inside card -->
+                <div class="cta-blob cta-blob-1"></div>
+                <div class="cta-blob cta-blob-2"></div>
+
+                <!-- Text Content (left side) -->
+                <div class="cta-text-col">
+                    <h2 class="cta-banner-heading">Begin your journey<br>to better health with <em>Stackly</em></h2>
+                    <a href="404.html" class="cta-banner-btn">
+                        <span>Book Appointment</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+
+                <!-- Doctor image: overflows top of card -->
+                <div class="cta-image-col">
+                    <img src="../assets/home/154170eaabd970e8040808a653567478e1baf449.webp" alt="Healthcare Professional" class="cta-doctor-img">
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-bg-anim"></div>
+        <div class="footer-inner">
+
+            <!-- Col 1: Brand -->
+            <div class="footer-col footer-brand-col">
+                <a href="#" class="footer-logo-link">
+                    <img src="../assets/home/logo black.webp" alt="Stackly Logo" class="footer-logo">
+                </a>
+                <p class="footer-tagline">At Stackly, we deliver smarter healthcare solutions focused on trust, innovation, and patient wellbeing.</p>
+                <div class="footer-contact-details">
+                    <a href="tel:+18005551234" class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17.92z"/></svg>
+                        +1 (800) 555-1234
+                    </a>
+                    <a href="mailto:support@stackly.com" class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        support@stackly.com
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2: Office -->
+            <div class="footer-col footer-office-col">
+                <h4 class="footer-col-title">Office</h4>
+                <address class="footer-address">
+                    India —<br>
+                    45 Health Street,<br>
+                    Bangalore 560001
+                </address>
+                <a href="mailto:info@stacklyhealth.com" class="footer-office-link">info@stacklyhealth.com</a>
+                <a href="tel:+919876543210" class="footer-office-link">+91 98765 43210</a>
+            </div>
+
+            <!-- Col 3: Links -->
+            <div class="footer-col footer-links-col">
+                <h4 class="footer-col-title">Links</h4>
+                <nav class="footer-nav">
+                    <a href="index.html" class="footer-nav-link">Home</a>
+                    <a href="about.html" class="footer-nav-link">About us</a>
+                    <a href="service.html" class="footer-nav-link">Service</a>
+                    <a href="blog.html" class="footer-nav-link">Blog</a>
+                    <a href="contact.html" class="footer-nav-link">Contact</a>
+                    <a href="login.html" class="footer-nav-link">Login</a>
+                    <a href="signup.html" class="footer-nav-link">Signup</a>
+                </nav>
+            </div>
+
+            <!-- Col 4: Follow Us -->
+            <div class="footer-col footer-social-col">
+                <h4 class="footer-col-title">Follow us</h4>
+                <div class="footer-social-icons">
+                    <a href="404.html" class="footer-social-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="404.html" class="footer-social-btn" aria-label="X (Twitter)">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="404.html" class="footer-social-btn" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="404.html" class="footer-social-btn" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58z"/><polygon fill="currentColor" stroke="none" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2025 Stackly Health. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <span>·</span>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link the external javascript file containing advanced interactivity -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
+
+
+

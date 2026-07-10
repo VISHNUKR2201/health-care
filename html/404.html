@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - STACKLY Healthcare</title>
+    <!-- Google Fonts: Plus Jakarta Sans and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6EAC7D;
+            --primary-light: #82C394;
+            --primary-dark: #2B663F;
+            --bg-mint: #E6FAF5;
+            
+            --text-heading: #000000;
+            --text-body: #649F7D;
+            
+            --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-body: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+            
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(110, 172, 125, 0.35);
+            --glass-glow: 0 20px 50px rgba(110, 172, 125, 0.08), 0 5px 15px rgba(0, 0, 0, 0.02);
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: #ffffff;
+            color: var(--text-heading);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: radial-gradient(circle at 2px 2px, rgba(110, 172, 125, 0.15) 1.5px, transparent 0);
+            background-size: 32px 32px;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Ambient floating background blobs */
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -2;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .bg-blob-1 {
+            width: 450px;
+            height: 450px;
+            background-color: var(--bg-mint);
+            top: -120px;
+            left: -120px;
+            animation: float-blob 12s infinite alternate ease-in-out;
+        }
+
+        .bg-blob-2 {
+            width: 550px;
+            height: 550px;
+            background-color: rgba(130, 195, 148, 0.25);
+            bottom: -180px;
+            right: -120px;
+            animation: float-blob 15s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes float-blob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.1); }
+        }
+
+        .container {
+            text-align: center;
+            max-width: 620px;
+            width: 90%;
+            padding: 50px 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: var(--glass-glow);
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-wrap {
+            display: inline-block;
+            margin-bottom: 25px;
+            transition: var(--transition-smooth);
+        }
+
+        .logo-wrap:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            height: 38px;
+            width: auto;
+            display: block;
+        }
+
+        .error-visual {
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            height: 140px;
+        }
+
+        .flask-svg {
+            width: 140px;
+            height: 140px;
+            filter: drop-shadow(0 10px 15px rgba(110, 172, 125, 0.25));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* SVG Heart & ECG animations */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.08); }
+            28% { transform: scale(1.01); }
+            42% { transform: scale(1.13); }
+            70% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes heartbeat-glow {
+            0% { transform: scale(1); opacity: 0.15; }
+            14% { transform: scale(1.08); opacity: 0.35; }
+            28% { transform: scale(1.01); opacity: 0.2; }
+            42% { transform: scale(1.13); opacity: 0.45; }
+            70% { transform: scale(1); opacity: 0.15; }
+            100% { transform: scale(1); opacity: 0.15; }
+        }
+
+        .pulse-heart {
+            transform-origin: 60px 59px;
+            animation: heartbeat 2s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glow-heart {
+            transform-origin: 60px 59px;
+            animation: heartbeat-glow 2s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        @keyframes ecg-sweep {
+            0% { stroke-dashoffset: 190; }
+            100% { stroke-dashoffset: -190; }
+        }
+
+        .ecg-line {
+            stroke-dasharray: 45 150;
+            animation: ecg-sweep 2.2s infinite linear;
+        }
+
+        @keyframes spark {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        .cross-1 {
+            animation: spark 3s infinite ease-in-out;
+            transform-origin: 25px 15px;
+        }
+
+        .cross-2 {
+            animation: spark 3.5s infinite ease-in-out 1s;
+            transform-origin: 99px 82px;
+        }
+
+        .error-code {
+            font-family: var(--font-heading);
+            font-size: 140px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0;
+            opacity: 0.08;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            user-select: none;
+            letter-spacing: -0.05em;
+        }
+
+        .error-title {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .error-message {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-body);
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            border: 1.5px solid var(--primary);
+            box-shadow: 0 8px 20px rgba(110, 172, 125, 0.2);
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(43, 102, 63, 0.25);
+        }
+
+        .btn-primary svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(-4px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-dark);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            border: 1.5px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(110, 172, 125, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(110, 172, 125, 0.1);
+        }
+
+        .btn-secondary svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-secondary:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Email capture styling */
+        #email-capture {
+            margin-top: 30px;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .email-capture-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .email-capture-field {
+            padding: 12px 18px;
+            border: 1.5px solid rgba(110, 172, 125, 0.3);
+            border-radius: 100px;
+            width: 100%;
+            max-width: 360px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            color: var(--primary-dark);
+            font-weight: 600;
+            outline: none;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+            font-family: var(--font-body);
+        }
+
+        /* Responsive styling */
+        @media (max-width: 580px) {
+            .container {
+                padding: 40px 24px;
+                width: 95%;
+            }
+            .logo-img {
+                height: 34px;
+            }
+            .error-code {
+                font-size: 100px;
+            }
+            .error-title {
+                font-size: 26px;
+            }
+            .error-message {
+                font-size: 15px;
+            }
+            .btn-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Ambient Elements -->
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+
+    <div class="container">
+        <!-- Logo Header -->
+        <a href="index.html" class="logo-wrap">
+            <img src="../assets/home/logo black.webp" alt="STACKLY Logo" class="logo-img">
+        </a>
+
+        <!-- Visual Core -->
+        <div class="error-visual">
+            <h1 class="error-code">404</h1>
+            
+            <!-- Beautiful medical heartbeat & stethoscope SVG -->
+            <svg class="flask-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Heart Background Glow -->
+                <path class="glow-heart" d="M60 95 C 60 95, 20 62, 20 37 A 22 22 0 0 1 60 23 A 22 22 0 0 1 100 37 C 100 62, 60 95, 60 95 Z" fill="var(--primary)" opacity="0.15" />
+                
+                <!-- Heart Outline -->
+                <path class="pulse-heart" d="M60 95 C 60 95, 20 62, 20 37 A 22 22 0 0 1 60 23 A 22 22 0 0 1 100 37 C 100 62, 60 95, 60 95 Z" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                
+                <!-- Heart Flatline / ECG background trace inside the heart -->
+                <path class="ecg-line-bg" d="M15 50 L38 50 L44 40 L50 68 L58 25 L64 56 L70 50 L105 50" stroke="var(--primary-light)" stroke-dasharray="2 4" stroke-width="1.5" opacity="0.3" stroke-linecap="round" stroke-linejoin="round" />
+                
+                <!-- Active pulsing ECG signal sweep -->
+                <path class="ecg-line" d="M15 50 L38 50 L44 40 L50 68 L58 25 L64 56 L70 50 L105 50" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Stethoscope earpieces and tubing wrapping around -->
+                <circle cx="48" cy="18" r="2.5" fill="var(--primary-dark)" />
+                <circle cx="72" cy="18" r="2.5" fill="var(--primary-dark)" />
+                <path d="M48 18 C48 24, 52 26, 60 26 C68 26, 72 24, 72 18" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M60 26 V35" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linecap="round" />
+                
+                <!-- Tubing curves around the left side of the heart -->
+                <path d="M60 35 C60 45, 10 35, 10 65 C10 90, 50 108, 50 108" stroke="var(--primary-dark)" stroke-width="2" stroke-linecap="round" />
+                
+                <!-- Chestpiece/diaphragm at the bottom -->
+                <circle cx="50" cy="108" r="6" fill="#ffffff" stroke="var(--primary-dark)" stroke-width="2.5" />
+                <circle cx="50" cy="108" r="3.5" fill="var(--primary)" />
+
+                <!-- Floating clinical sparkles -->
+                <path class="floating-cross cross-1" d="M22 15 H28 M25 12 V18" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" />
+                <path class="floating-cross cross-2" d="M96 82 H102 M99 79 V85" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+        </div>
+
+        <h2 class="error-title">Diagnosis: Page Not Found</h2>
+        <p class="error-message">
+            The medical node, clinical record, or research page you are trying to access has been relocated, is temporarily offline, or never existed in our health core. Let's get you back on track.
+        </p>
+
+        <!-- Buttons group -->
+        <div class="btn-group">
+            <a href="index.html" class="btn-primary">
+                <!-- Back Arrow SVG -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"></path>
+                    <path d="M12 19l-7-7 7-7"></path>
+                </svg>
+                Back to Home Base
+            </a>
+
+            <button onclick="window.history.back()" class="btn-secondary">
+                <!-- Back arrow mirror / Forward arrow styling pointing right -->
+                Back to Previous Page
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Query parameter email capture -->
+        <div id="email-capture" style="display:none;">
+            <div class="email-capture-title">Subscribed Patient Email</div>
+            <input id="emailField" class="email-capture-field" type="email" readonly>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var p = new URLSearchParams(location.search);
+            var e = p.get('email');
+            if (e) {
+                var box = document.getElementById('email-capture');
+                var field = document.getElementById('emailField');
+                field.value = e;
+                box.style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+
+</html>
+

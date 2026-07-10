@@ -1,0 +1,851 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Dashboard — Stackly Healthcare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--primary:#6EAC7D;--primary-dark:#2B663F;--primary-light:#82C394;--bg:#F0FBF6;--sidebar-w:268px;--topbar-h:70px;--white:#fff;--text:#1a2e23;--text-muted:#5a7d6b;--border:rgba(110,172,125,0.18);--shadow:0 4px 24px rgba(43,102,63,0.09);--radius:18px;--transition:all 0.35s cubic-bezier(0.16,1,0.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:linear-gradient(180deg,#1a4d2e 0%,#0f3520 100%);display:flex;flex-direction:column;z-index:100;transition:var(--transition);overflow:hidden}
+.sidebar-logo{padding:28px 24px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.sidebar-logo img{height:34px;filter:brightness(0) invert(1)}
+.sidebar-logo-text{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;color:#fff}
+.sidebar-user{padding:18px 20px;margin:12px 16px;background:rgba(255,255,255,0.07);border-radius:14px;display:flex;align-items:center;gap:12px}
+.sidebar-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#9DE4CC);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:#fff;flex-shrink:0}
+.sidebar-user-info{overflow:hidden}
+.sidebar-user-name{font-size:0.88rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-user-email{font-size:0.72rem;color:rgba(255,255,255,0.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-role-badge{font-size:0.64rem;font-weight:700;background:rgba(110,172,125,0.25);color:var(--primary-light);border-radius:100px;padding:2px 9px;margin-top:3px;display:inline-block;letter-spacing:0.06em;text-transform:uppercase}
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 12px;scrollbar-width:none}
+.sidebar-nav::-webkit-scrollbar{display:none}
+.sidebar-section-title{font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.14em;padding:18px 12px 8px}
+.nav-item{display:flex;align-items:center;gap:13px;padding:12px 16px;border-radius:12px;cursor:pointer;transition:var(--transition);color:rgba(255,255,255,0.65);font-size:0.9rem;font-weight:500;position:relative;margin-bottom:2px;text-decoration:none}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:#fff}
+.nav-item.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 6px 20px rgba(110,172,125,0.35)}
+.nav-item svg{width:18px;height:18px;flex-shrink:0}
+.nav-item .nav-badge{margin-left:auto;background:rgba(255,255,255,0.15);color:#fff;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:100px;min-width:22px;text-align:center}
+.nav-item.active .nav-badge{background:rgba(255,255,255,0.25)}
+.nav-logout{margin:12px;border-top:1px solid rgba(255,255,255,0.07);padding-top:12px}
+.nav-logout a{display:flex;align-items:center;gap:13px;padding:12px 16px;border-radius:12px;cursor:pointer;color:rgba(255,82,82,0.8);font-size:0.9rem;font-weight:500;text-decoration:none;transition:var(--transition)}
+.nav-logout a:hover{background:rgba(255,82,82,0.1);color:#ff5252}
+.nav-logout svg{width:18px;height:18px}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:var(--sidebar-w);right:0;height:var(--topbar-h);background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:90;transition:var(--transition)}
+.topbar-left .page-title{font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:700;color:var(--text)}
+.topbar-left .page-subtitle{font-size:0.8rem;color:var(--text-muted)}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.topbar-date-filter{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:0.83rem;color:var(--text-muted);font-weight:500}
+.topbar-date-filter input{border:none;background:transparent;font-size:0.83rem;color:var(--text);font-family:inherit;outline:none;width:110px}
+.topbar-date-filter svg{width:15px;height:15px;color:var(--primary)}
+.topbar-search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 14px}
+.topbar-search input{border:none;background:transparent;font-size:0.83rem;font-family:inherit;outline:none;width:160px;color:var(--text)}
+.topbar-search input::placeholder{color:var(--text-muted)}
+.topbar-search svg{width:15px;height:15px;color:var(--text-muted)}
+.topbar-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#9DE4CC);display:flex;align-items:center;justify-content:center;font-size:0.95rem;font-weight:700;color:#fff;cursor:pointer}
+.notif-btn{position:relative;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition)}
+.notif-btn:hover{background:var(--bg)}
+.notif-btn svg{width:17px;height:17px;color:var(--text-muted)}
+.notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:#ff4d6d;border-radius:50%;border:1.5px solid #fff}
+
+/* ── MAIN CONTENT ── */
+.main{margin-left:var(--sidebar-w);padding-top:var(--topbar-h);min-height:100vh}
+.section-page{padding:28px 32px;display:none}
+.section-page.active{display:block}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:24px}
+.kpi-card{background:var(--white);border-radius:var(--radius);padding:22px 24px;border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden;transition:var(--transition)}
+.kpi-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(43,102,63,0.12)}
+.kpi-card::before{content:'';position:absolute;top:0;right:0;width:100px;height:100px;border-radius:50%;opacity:0.06;transform:translate(30px,-30px)}
+.kpi-card.green::before{background:var(--primary)}
+.kpi-card.teal::before{background:#0ea5e9}
+.kpi-card.purple::before{background:#8b5cf6}
+.kpi-card.amber::before{background:#f59e0b}
+.kpi-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.kpi-icon.green{background:rgba(110,172,125,0.12)}
+.kpi-icon.teal{background:rgba(14,165,233,0.1)}
+.kpi-icon.purple{background:rgba(139,92,246,0.1)}
+.kpi-icon.amber{background:rgba(245,158,11,0.1)}
+.kpi-icon svg{width:22px;height:22px}
+.kpi-icon.green svg{color:var(--primary)}
+.kpi-icon.teal svg{color:#0ea5e9}
+.kpi-icon.purple svg{color:#8b5cf6}
+.kpi-icon.amber svg{color:#f59e0b}
+.kpi-label{font-size:0.78rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+.kpi-value{font-family:'Outfit',sans-serif;font-size:1.85rem;font-weight:800;color:var(--text);line-height:1}
+.kpi-trend{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:0.75rem;font-weight:600}
+.kpi-trend.up{color:#16a34a}
+.kpi-trend.down{color:#dc2626}
+.kpi-trend.neutral{color:var(--text-muted)}
+
+/* ── CHARTS ROW ── */
+.chart-row{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:24px}
+.chart-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:24px}
+.chart-row-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.card-header{padding:20px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.card-title{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;color:var(--text)}
+.card-subtitle{font-size:0.75rem;color:var(--text-muted);margin-top:2px}
+.card-body{padding:20px 24px 24px}
+.chart-wrap{position:relative;height:220px}
+.chart-wrap-sm{position:relative;height:180px}
+.chart-wrap-lg{position:relative;height:280px}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.filter-select{appearance:none;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:9px 36px 9px 14px;font-size:0.83rem;font-family:inherit;color:var(--text);cursor:pointer;outline:none;position:relative;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%235a7d6b'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.filter-btn{display:flex;align-items:center;gap:6px;padding:9px 18px;border-radius:10px;border:1px solid var(--border);background:var(--white);font-size:0.83rem;font-family:inherit;font-weight:600;color:var(--primary-dark);cursor:pointer;transition:var(--transition)}
+.filter-btn:hover,.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.filter-btn svg{width:14px;height:14px}
+.date-range{display:flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:9px 14px}
+.date-range input{border:none;background:transparent;font-size:0.83rem;font-family:inherit;color:var(--text);outline:none}
+.date-range span{color:var(--text-muted);font-size:0.8rem}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:0.85rem}
+thead tr{border-bottom:2px solid var(--bg)}
+th{padding:11px 16px;text-align:left;font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap}
+td{padding:13px 16px;color:var(--text);border-bottom:1px solid rgba(110,172,125,0.07);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(110,172,125,0.03)}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:0.72rem;font-weight:700}
+.status-badge::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.badge-green{background:rgba(22,163,74,0.1);color:#16a34a}.badge-green::before{background:#16a34a}
+.badge-blue{background:rgba(14,165,233,0.1);color:#0284c7}.badge-blue::before{background:#0284c7}
+.badge-amber{background:rgba(245,158,11,0.1);color:#b45309}.badge-amber::before{background:#f59e0b}
+.badge-red{background:rgba(220,38,38,0.1);color:#dc2626}.badge-red::before{background:#dc2626}
+.badge-purple{background:rgba(139,92,246,0.1);color:#7c3aed}.badge-purple::before{background:#8b5cf6}
+.doctor-cell{display:flex;align-items:center;gap:10px}
+.doctor-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#9DE4CC);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#fff;flex-shrink:0}
+
+/* ── ACTIVITY FEED ── */
+.activity-feed{display:flex;flex-direction:column;gap:0}
+.activity-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(110,172,125,0.07);position:relative}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.activity-dot.green{background:var(--primary)}
+.activity-dot.blue{background:#0ea5e9}
+.activity-dot.amber{background:#f59e0b}
+.activity-dot.purple{background:#8b5cf6}
+.activity-text{font-size:0.83rem;color:var(--text);line-height:1.45}
+.activity-time{font-size:0.72rem;color:var(--text-muted);margin-top:3px}
+
+/* ── WELCOME BANNER ── */
+.welcome-banner{background:linear-gradient(135deg,#2d8a4e 0%,#3aaf65 50%,#1e7a3d 100%);border-radius:20px;padding:28px 32px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.welcome-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.welcome-banner::after{content:'';position:absolute;bottom:-40px;left:40%;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.welcome-text h2{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:6px}
+.welcome-text p{font-size:0.87rem;color:rgba(255,255,255,0.75)}
+.welcome-actions{display:flex;gap:12px;z-index:1}
+.btn-primary{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--primary-dark);border:none;border-radius:10px;padding:10px 20px;font-size:0.85rem;font-weight:700;font-family:inherit;cursor:pointer;transition:var(--transition)}
+.btn-primary:hover{background:rgba(255,255,255,0.9);transform:translateY(-2px)}
+.btn-outline-white{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:10px;padding:10px 20px;font-size:0.85rem;font-weight:600;font-family:inherit;cursor:pointer;backdrop-filter:blur(8px);transition:var(--transition);text-decoration:none}
+.btn-outline-white:hover{background:rgba(255,255,255,0.25)}
+.btn-action{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:10px;border:1px solid var(--border);background:var(--white);font-size:0.83rem;font-family:inherit;font-weight:600;color:var(--primary-dark);cursor:pointer;transition:var(--transition)}
+.btn-action:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-action svg{width:15px;height:15px}
+
+/* ── METRIC CARDS ── */
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.metric-card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:18px 20px;box-shadow:var(--shadow)}
+.metric-title{font-size:0.78rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+.metric-value{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;color:var(--text)}
+.metric-unit{font-size:0.75rem;color:var(--text-muted);margin-left:4px}
+.metric-status{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:0.75rem;font-weight:600}
+.metric-status.normal{color:#16a34a}
+.metric-status.warning{color:#b45309}
+.metric-status.high{color:#dc2626}
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap{margin-top:8px}
+.progress-label{display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);margin-bottom:5px}
+.progress-bar{height:6px;border-radius:100px;background:rgba(110,172,125,0.1);overflow:hidden}
+.progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--primary),#9DE4CC)}
+
+/* ── SECTION HEADER ── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.section-header h2{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;color:var(--text)}
+.section-header p{font-size:0.85rem;color:var(--text-muted);margin-top:2px}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:24px}
+.timeline-dot{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--white);box-shadow:0 0 0 2px var(--primary)}
+.timeline-dot.green{background:var(--primary)}
+.timeline-dot.blue{background:#0ea5e9}
+.timeline-dot.amber{background:#f59e0b}
+.timeline-date{font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
+.timeline-title{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.timeline-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.5}
+
+/* ── HAMBURGER MOBILE ── */
+.menu-toggle {
+    display: none; /* Hidden on desktop */
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--primary-dark);
+}
+.menu-toggle:hover {
+    background: var(--bg);
+}
+.menu-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ── SIDEBAR CLOSE BUTTON ── */
+.sidebar-close {
+    display: none; /* Hidden on desktop */
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.sidebar-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+.sidebar-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.empty-state svg{width:48px;height:48px;margin:0 auto 12px;color:var(--border)}
+.empty-state p{font-size:0.88rem}
+
+/* ── OVERLAY ── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:99}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.chart-row{grid-template-columns:1fr}.chart-row-3{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%); width: 280px;}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay{display:none}
+  .sidebar-overlay.active{display:block}
+  .main{margin-left:0; padding-top: 80px;}
+  .topbar{left:0; height: 80px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;}
+  .menu-toggle{display:flex;} /* Show hamburger inside topbar */
+  .sidebar-close{display:flex;} /* Show close inside sidebar */
+  
+  /* Sidebar logo layout on mobile */
+  .sidebar-logo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 18px;
+  }
+  
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .chart-row{grid-template-columns:1fr}
+  .chart-row-3{grid-template-columns:1fr}
+  .chart-row-2{grid-template-columns:1fr}
+  .metric-row{grid-template-columns:1fr 1fr}
+  .section-page{padding:20px 16px}
+  .welcome-banner{flex-direction:column;gap:20px;align-items:flex-start}
+  .filter-bar{gap:8px}
+  .topbar-subtitle { display: none; } /* Hide sub on mobile for title room */
+  .topbar-search { display: none; } /* Hide search or simplify on mobile */
+  .topbar-date-filter { display: none; } /* Hide date filter on mobile header to save space */
+}
+@media(max-width:480px){
+  .kpi-grid{grid-template-columns:1fr}
+  .metric-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <a href="patientdashboard.html" style="display:flex;align-items:center;text-decoration:none;">
+      <img src="../assets/home/logo black.webp" alt="Stackly Logo">
+    </a>
+    <button class="sidebar-close" id="sidebarClose" aria-label="Close Sidebar">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sidebar-user" onclick="window.location.href='404.html'" style="cursor:pointer" title="View Profile">
+    <div class="sidebar-avatar" id="sidebarAvatarLetter">P</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name" id="sidebarUserName">Patient</div>
+      <div class="sidebar-user-email" id="sidebarUserEmail">Loading...</div>
+      <span class="sidebar-role-badge">Patient</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-title">Main Menu</div>
+    <div class="nav-item active" data-section="overview">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </div>
+    <div class="nav-item" data-section="appointments">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      My Appointments
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" data-section="records">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Medical Records
+    </div>
+    <div class="nav-item" data-section="metrics">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Health Metrics
+    </div>
+    <div class="nav-item" data-section="billing">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Billing & Payments
+      <span class="nav-badge">1</span>
+    </div>
+  </nav>
+
+  <div class="nav-logout">
+    <a href="login.html">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Logout
+    </a>
+  </div>
+</aside>
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar">
+  <div class="topbar-left" style="display:flex;align-items:center;gap:12px;">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open Navigation Menu">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div>
+      <div class="page-title" id="topbarTitle" style="line-height:1.2;">Overview</div>
+      <div class="page-subtitle" id="topbarSubtitle">Welcome back! Here's your health summary.</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-search">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search anything...">
+    </div>
+    <div class="topbar-date-filter">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <input type="date" id="topbarDate">
+    </div>
+    <div class="notif-btn" onclick="window.location.href='404.html'" style="cursor:pointer" title="Notifications">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-dot"></span>
+    </div>
+    <div class="topbar-avatar" id="topbarAvatarLetter" onclick="window.location.href='404.html'" style="cursor:pointer" title="Profile">P</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ── 1. OVERVIEW ── -->
+<section class="section-page active" id="sec-overview">
+  <div class="welcome-banner">
+    <div class="welcome-text">
+      <h2>Good morning, <span id="welcomeName">Patient</span>! <i class="fa-regular fa-face-smile" style="color: #fbbf24; margin-left: 5px;"></i></h2>
+      <p>Your health is on track. You have 3 upcoming appointments this week.</p>
+    </div>
+    <div class="welcome-actions">
+      <a href="404.html" class="btn-outline-white">View Appointments</a>
+      <a href="404.html" class="btn-primary">Book Appointment</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-icon green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div class="kpi-label">Next Appointment</div>
+      <div class="kpi-value">Jul 14</div>
+      <div class="kpi-trend neutral">Dr. Sarah Chen · 10:00 AM</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-icon teal"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="kpi-label">Active Medications</div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-trend up"><i class="fa-solid fa-arrow-up" style="margin-right: 4px;"></i> All on schedule</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-icon purple"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="kpi-label">Health Score</div>
+      <div class="kpi-value">87<span style="font-size:1rem">/100</span></div>
+      <div class="kpi-trend up"><i class="fa-solid fa-arrow-up" style="margin-right: 4px;"></i> +3 from last month</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-icon amber"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="kpi-label">Pending Lab Results</div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-trend neutral">Expected in 2 days</div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">Health Vitals Trend</div><div class="card-subtitle">Last 6 months — Blood pressure & Heart rate</div></div>
+        <select class="filter-select" id="vitalsRangeSelect" style="font-size:0.78rem">
+          <option value="6m">6 Months</option><option value="3m">3 Months</option><option value="1y">1 Year</option>
+        </select>
+      </div>
+      <div class="card-body"><div class="chart-wrap"><canvas id="vitalsChart"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Health Overview</div><div class="card-subtitle">Current status breakdown</div></div></div>
+      <div class="card-body"><div class="chart-wrap"><canvas id="healthDonut"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="chart-row-2">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Recent Activity</div></div>
+      <div class="card-body">
+        <div class="activity-feed">
+          <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text"><strong>Lab results received</strong> — Complete Blood Count report is ready</div><div class="activity-time">Today, 9:30 AM</div></div></div>
+          <div class="activity-item"><div class="activity-dot blue"></div><div><div class="activity-text"><strong>Appointment confirmed</strong> — Dr. Sarah Chen on Jul 14, 10:00 AM</div><div class="activity-time">Yesterday, 3:15 PM</div></div></div>
+          <div class="activity-item"><div class="activity-dot amber"></div><div><div class="activity-text"><strong>Prescription renewed</strong> — Metformin 500mg for 30 days</div><div class="activity-time">Jul 5, 11:20 AM</div></div></div>
+          <div class="activity-item"><div class="activity-dot purple"></div><div><div class="activity-text"><strong>Payment processed</strong> — Invoice #INV-2025-089 — ₹2,400</div><div class="activity-time">Jul 3, 4:00 PM</div></div></div>
+          <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text"><strong>Vaccination due</strong> — Flu shot reminder for next month</div><div class="activity-time">Jul 1, 8:00 AM</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Upcoming Appointments</div></div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><div class="doctor-cell"><div class="doctor-avatar">SC</div>Dr. Sarah Chen</div></td><td>Jul 14, 10 AM</td><td><span class="status-badge badge-green">Confirmed</span></td></tr>
+              <tr><td><div class="doctor-cell"><div class="doctor-avatar">MW</div>Dr. Marcus Webb</div></td><td>Jul 19, 2 PM</td><td><span class="status-badge badge-blue">Scheduled</span></td></tr>
+              <tr><td><div class="doctor-cell"><div class="doctor-avatar">RP</div>Dr. Riya Patel</div></td><td>Jul 28, 4 PM</td><td><span class="status-badge badge-amber">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 2. APPOINTMENTS ── -->
+<section class="section-page" id="sec-appointments">
+  <div class="section-header">
+    <div><h2>My Appointments</h2><p>Manage all your scheduled and past appointments</p></div>
+    <a href="404.html" class="btn-action"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Book New</a>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card green"><div class="kpi-icon green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="kpi-label">Total Appointments</div><div class="kpi-value">28</div><div class="kpi-trend up"><i class="fa-solid fa-arrow-up" style="margin-right: 4px;"></i> This year</div></div>
+    <div class="kpi-card teal"><div class="kpi-icon teal"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-label">Upcoming</div><div class="kpi-value">3</div><div class="kpi-trend neutral">Next: Jul 14</div></div>
+    <div class="kpi-card purple"><div class="kpi-icon purple"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kpi-label">Completed</div><div class="kpi-value">24</div><div class="kpi-trend up"><i class="fa-solid fa-arrow-up" style="margin-right: 4px;"></i> 85.7% completion</div></div>
+    <div class="kpi-card amber"><div class="kpi-icon amber"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="kpi-label">Cancelled</div><div class="kpi-value">1</div><div class="kpi-trend down">1 this year</div></div>
+  </div>
+
+  <div class="filter-bar">
+    <select class="filter-select"><option>All Status</option><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select>
+    <select class="filter-select"><option>All Doctors</option><option>Dr. Sarah Chen</option><option>Dr. Marcus Webb</option><option>Dr. Riya Patel</option></select>
+    <div class="date-range"><input type="date" id="aptFrom"><span>to</span><input type="date" id="aptTo"></div>
+    <a href="404.html" class="filter-btn active">Apply</a>
+    <a href="404.html" class="filter-btn">Reset</a>
+  </div>
+
+  <div class="chart-row-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Appointments by Month</div></div>
+      <div class="card-body"><div class="chart-wrap"><canvas id="aptMonthChart"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Appointment Status</div></div>
+      <div class="card-body"><div class="chart-wrap"><canvas id="aptStatusChart"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Appointment History</div></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Doctor</th><th>Specialization</th><th>Date & Time</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>#001</td><td><div class="doctor-cell"><div class="doctor-avatar">SC</div>Dr. Sarah Chen</div></td><td>Cardiology</td><td>Jul 14, 10:00 AM</td><td>In-Person</td><td><span class="status-badge badge-green">Confirmed</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">View</a></td></tr>
+            <tr><td>#002</td><td><div class="doctor-cell"><div class="doctor-avatar">MW</div>Dr. Marcus Webb</div></td><td>Internal Medicine</td><td>Jul 19, 2:00 PM</td><td>Video Call</td><td><span class="status-badge badge-blue">Scheduled</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">View</a></td></tr>
+            <tr><td>#003</td><td><div class="doctor-cell"><div class="doctor-avatar">RP</div>Dr. Riya Patel</div></td><td>Dermatology</td><td>Jul 28, 4:00 PM</td><td>In-Person</td><td><span class="status-badge badge-amber">Pending</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">View</a></td></tr>
+            <tr><td>#004</td><td><div class="doctor-cell"><div class="doctor-avatar">JK</div>Dr. James Kim</div></td><td>Orthopedics</td><td>Jun 22, 11:30 AM</td><td>In-Person</td><td><span class="status-badge badge-green">Completed</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">View</a></td></tr>
+            <tr><td>#005</td><td><div class="doctor-cell"><div class="doctor-avatar">AL</div>Dr. Alice Lee</div></td><td>Neurology</td><td>Jun 10, 3:00 PM</td><td>Video Call</td><td><span class="status-badge badge-green">Completed</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">View</a></td></tr>
+            <tr><td>#006</td><td><div class="doctor-cell"><div class="doctor-avatar">SC</div>Dr. Sarah Chen</div></td><td>Cardiology</td><td>May 18, 9:00 AM</td><td>In-Person</td><td><span class="status-badge badge-red">Cancelled</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">Reschedule</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 3. MEDICAL RECORDS ── -->
+<section class="section-page" id="sec-records">
+  <div class="section-header">
+    <div><h2>Medical Records</h2><p>Your complete health history & documents</p></div>
+    <a href="404.html" class="btn-action"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export Records</a>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card green"><div class="kpi-icon green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div class="kpi-label">Total Records</div><div class="kpi-value">47</div><div class="kpi-trend up"><i class="fa-solid fa-arrow-up" style="margin-right: 4px;"></i> 3 new this month</div></div>
+    <div class="kpi-card teal"><div class="kpi-icon teal"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div><div class="kpi-label">Lab Results</div><div class="kpi-value">18</div><div class="kpi-trend neutral">2 pending review</div></div>
+    <div class="kpi-card purple"><div class="kpi-icon purple"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="kpi-label">Active Prescriptions</div><div class="kpi-value">4</div><div class="kpi-trend up"><i class="fa-solid fa-arrow-up" style="margin-right: 4px;"></i> All current</div></div>
+    <div class="kpi-card amber"><div class="kpi-icon amber"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="kpi-label">Allergies Noted</div><div class="kpi-value">3</div><div class="kpi-trend down">Penicillin, Dust, Pollen</div></div>
+  </div>
+
+  <div class="chart-row-2">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Active Prescriptions</div></div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Medication</th><th>Dosage</th><th>Frequency</th><th>Prescribed By</th><th>Expires</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Metformin</td><td>500mg</td><td>Twice daily</td><td>Dr. Sarah Chen</td><td>Aug 5, 2025</td><td><span class="status-badge badge-green">Active</span></td></tr>
+              <tr><td>Lisinopril</td><td>10mg</td><td>Once daily</td><td>Dr. Sarah Chen</td><td>Sep 1, 2025</td><td><span class="status-badge badge-green">Active</span></td></tr>
+              <tr><td>Vitamin D3</td><td>1000 IU</td><td>Once daily</td><td>Dr. Marcus Webb</td><td>Dec 31, 2025</td><td><span class="status-badge badge-green">Active</span></td></tr>
+              <tr><td>Atorvastatin</td><td>20mg</td><td>Once daily</td><td>Dr. Sarah Chen</td><td>Oct 15, 2025</td><td><span class="status-badge badge-amber">Refill Soon</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Medical History Timeline</div></div>
+      <div class="card-body">
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot green"></div><div class="timeline-date">June 2025</div><div class="timeline-title">Annual Health Checkup</div><div class="timeline-desc">Comprehensive physical exam. All vitals normal. Cholesterol slightly elevated.</div></div>
+          <div class="timeline-item"><div class="timeline-dot blue"></div><div class="timeline-date">March 2025</div><div class="timeline-title">Cardiology Consultation</div><div class="timeline-desc">Stress test performed. Results: Excellent cardiac function. BP management plan initiated.</div></div>
+          <div class="timeline-item"><div class="timeline-dot amber"></div><div class="timeline-date">Dec 2024</div><div class="timeline-title">Type 2 Diabetes Diagnosis</div><div class="timeline-desc">HbA1c at 7.2%. Metformin prescribed. Diet and exercise plan recommended.</div></div>
+          <div class="timeline-item"><div class="timeline-dot green"></div><div class="timeline-date">Sep 2024</div><div class="timeline-title">Vaccination — Flu Shot</div><div class="timeline-desc">Annual influenza vaccine administered successfully.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Lab Results</div><a href="404.html" class="btn-action" style="font-size:0.78rem;padding:7px 14px">View All</a></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Test Name</th><th>Date</th><th>Result</th><th>Normal Range</th><th>Status</th><th>Doctor</th></tr></thead>
+          <tbody>
+            <tr><td>HbA1c</td><td>Jun 28, 2025</td><td>6.9%</td><td>4.0–5.6%</td><td><span class="status-badge badge-amber">High</span></td><td>Dr. Sarah Chen</td></tr>
+            <tr><td>Total Cholesterol</td><td>Jun 28, 2025</td><td>195 mg/dL</td><td>&lt;200 mg/dL</td><td><span class="status-badge badge-green">Normal</span></td><td>Dr. Sarah Chen</td></tr>
+            <tr><td>Blood Pressure</td><td>Jul 1, 2025</td><td>128/82 mmHg</td><td>120/80 mmHg</td><td><span class="status-badge badge-amber">Borderline</span></td><td>Dr. Marcus Webb</td></tr>
+            <tr><td>Vitamin D</td><td>Jun 15, 2025</td><td>32 ng/mL</td><td>20–50 ng/mL</td><td><span class="status-badge badge-green">Normal</span></td><td>Dr. Marcus Webb</td></tr>
+            <tr><td>CBC — WBC</td><td>Jul 6, 2025</td><td>Pending</td><td>4.5–11.0 K/uL</td><td><span class="status-badge badge-blue">Pending</span></td><td>Dr. Sarah Chen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 4. HEALTH METRICS ── -->
+<section class="section-page" id="sec-metrics">
+  <div class="section-header">
+    <div><h2>Health Metrics</h2><p>Track your vitals and health trends over time</p></div>
+    <div style="display:flex;gap:10px">
+      <select class="filter-select"><option>Last 6 Months</option><option>Last 3 Months</option><option>Last Year</option></select>
+      <a href="404.html" class="btn-action"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</a>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="metric-card"><div class="metric-title">Blood Pressure</div><div class="metric-value">128<span class="metric-unit">/82 mmHg</span></div><div class="metric-status warning"><i class="fa-solid fa-triangle-exclamation" style="margin-right: 4px;"></i> Slightly elevated</div><div class="progress-bar-wrap"><div class="progress-label"><span>Systolic</span><span>128/140</span></div><div class="progress-bar"><div class="progress-fill" style="width:91%"></div></div></div></div>
+    <div class="metric-card"><div class="metric-title">Heart Rate</div><div class="metric-value">74<span class="metric-unit">bpm</span></div><div class="metric-status normal"><i class="fa-solid fa-circle-check" style="margin-right: 4px;"></i> Normal range</div><div class="progress-bar-wrap"><div class="progress-label"><span>Resting HR</span><span>74/100</span></div><div class="progress-bar"><div class="progress-fill" style="width:74%"></div></div></div></div>
+    <div class="metric-card"><div class="metric-title">Blood Glucose</div><div class="metric-value">108<span class="metric-unit">mg/dL</span></div><div class="metric-status normal"><i class="fa-solid fa-circle-check" style="margin-right: 4px;"></i> Normal (fasting)</div><div class="progress-bar-wrap"><div class="progress-label"><span>Fasting</span><span>108/126</span></div><div class="progress-bar"><div class="progress-fill" style="width:86%"></div></div></div></div>
+  </div>
+
+  <div class="chart-row-2">
+    <div class="card"><div class="card-header"><div class="card-title">Blood Pressure Trend</div><div class="card-subtitle">Systolic & Diastolic — Last 6 months</div></div><div class="card-body"><div class="chart-wrap"><canvas id="bpChart"></canvas></div></div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Blood Glucose</div><div class="card-subtitle">Fasting levels — Last 6 months</div></div><div class="card-body"><div class="chart-wrap"><canvas id="glucoseChart"></canvas></div></div></div>
+  </div>
+
+  <div class="chart-row-3">
+    <div class="card"><div class="card-header"><div class="card-title">Weight / BMI</div></div><div class="card-body"><div class="chart-wrap-sm"><canvas id="weightChart"></canvas></div></div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Heart Rate</div></div><div class="card-body"><div class="chart-wrap-sm"><canvas id="hrChart"></canvas></div></div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Sleep Quality</div></div><div class="card-body"><div class="chart-wrap-sm"><canvas id="sleepChart"></canvas></div></div></div>
+  </div>
+</section>
+
+<!-- ── 5. BILLING ── -->
+<section class="section-page" id="sec-billing">
+  <div class="section-header">
+    <div><h2>Billing & Payments</h2><p>View invoices, payment history and insurance</p></div>
+    <a href="404.html" class="btn-action"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download All</a>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card amber"><div class="kpi-icon amber"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="kpi-label">Outstanding Balance</div><div class="kpi-value">₹2,400</div><div class="kpi-trend down"><i class="fa-solid fa-arrow-down" style="margin-right: 4px;"></i> Due Jul 20</div></div>
+    <div class="kpi-card green"><div class="kpi-icon green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="kpi-label">Total Paid (2025)</div><div class="kpi-value">₹18,750</div><div class="kpi-trend up"><i class="fa-solid fa-arrow-up" style="margin-right: 4px;"></i> 8 invoices</div></div>
+    <div class="kpi-card teal"><div class="kpi-icon teal"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="kpi-label">Insurance Coverage</div><div class="kpi-value">80%</div><div class="kpi-trend neutral">Star Health — Active</div></div>
+    <div class="kpi-card purple"><div class="kpi-icon purple"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><div class="kpi-label">Total Invoices</div><div class="kpi-value">9</div><div class="kpi-trend neutral">1 outstanding</div></div>
+  </div>
+
+  <div class="chart-row-2">
+    <div class="card"><div class="card-header"><div class="card-title">Monthly Spending</div><div class="card-subtitle">Healthcare expenses — 2025</div></div><div class="card-body"><div class="chart-wrap"><canvas id="billingChart"></canvas></div></div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Expense Breakdown</div></div><div class="card-body"><div class="chart-wrap"><canvas id="expenseDonut"></canvas></div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Invoice History</div></div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Invoice</th><th>Date</th><th>Description</th><th>Amount</th><th>Insurance</th><th>Net Payable</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>#INV-089</td><td>Jul 1, 2025</td><td>Cardiology Consultation</td><td>₹4,000</td><td>₹1,600</td><td>₹2,400</td><td><span class="status-badge badge-amber">Outstanding</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">Pay Now</a></td></tr>
+            <tr><td>#INV-082</td><td>Jun 22, 2025</td><td>Lab Tests — CBC + LFT</td><td>₹2,200</td><td>₹880</td><td>₹1,320</td><td><span class="status-badge badge-green">Paid</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">Receipt</a></td></tr>
+            <tr><td>#INV-074</td><td>Jun 10, 2025</td><td>Neurology Follow-up</td><td>₹3,500</td><td>₹1,400</td><td>₹2,100</td><td><span class="status-badge badge-green">Paid</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">Receipt</a></td></tr>
+            <tr><td>#INV-065</td><td>May 18, 2025</td><td>Orthopaedics X-Ray + Consult</td><td>₹5,800</td><td>₹2,320</td><td>₹3,480</td><td><span class="status-badge badge-green">Paid</span></td><td><a href="404.html" class="btn-action" style="padding:5px 12px;font-size:0.75rem">Receipt</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ── Read email from localStorage ──
+const email = localStorage.getItem('stacklyUserEmail') || 'patient@gmail.com';
+const name = email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1);
+const initial = email.charAt(0).toUpperCase();
+
+document.getElementById('sidebarUserEmail').textContent = email;
+document.getElementById('sidebarUserName').textContent = name;
+document.getElementById('sidebarAvatarLetter').textContent = initial;
+document.getElementById('topbarAvatarLetter').textContent = initial;
+document.getElementById('welcomeName').textContent = name;
+
+// Set today's date in topbar
+document.getElementById('topbarDate').value = new Date().toISOString().split('T')[0];
+
+// ── Section Navigation ──
+const navItems = document.querySelectorAll('.nav-item[data-section]');
+const pages = document.querySelectorAll('.section-page');
+const titles = {
+  overview: ['Overview', 'Welcome back! Here\'s your health summary.'],
+  appointments: ['My Appointments', 'Manage your scheduled and past appointments'],
+  records: ['Medical Records', 'Your complete health history & documents'],
+  metrics: ['Health Metrics', 'Track your vitals and health trends'],
+  billing: ['Billing & Payments', 'View invoices, payments and insurance']
+};
+
+function showSection(id) {
+  pages.forEach(p => p.classList.remove('active'));
+  navItems.forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.querySelector('[data-section="' + id + '"]').classList.add('active');
+  document.getElementById('topbarTitle').textContent = titles[id][0];
+  document.getElementById('topbarSubtitle').textContent = titles[id][1];
+  if (window.innerWidth <= 768) closeSidebar();
+}
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => showSection(item.dataset.section));
+});
+
+// ── Mobile Sidebar ──
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebarOverlay');
+const toggle = document.getElementById('menuToggle');
+const closeBtn = document.getElementById('sidebarClose');
+
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('active');
+}
+
+if (toggle) {
+  toggle.addEventListener('click', () => {
+    sidebar.classList.add('open');
+    overlay.classList.add('active');
+  });
+}
+if (closeBtn) {
+  closeBtn.addEventListener('click', closeSidebar);
+}
+overlay.addEventListener('click', closeSidebar);
+
+// ── Chart.js Defaults ──
+Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#5a7d6b';
+
+const months = ['Feb','Mar','Apr','May','Jun','Jul'];
+const green = '#6EAC7D', dark = '#2B663F', teal = '#0ea5e9', purple = '#8b5cf6', amber = '#f59e0b';
+const gA = ctx => { const g = ctx.createLinearGradient(0,0,0,300); g.addColorStop(0,'rgba(110,172,125,0.22)'); g.addColorStop(1,'rgba(110,172,125,0)'); return g; };
+const bA = ctx => { const g = ctx.createLinearGradient(0,0,0,300); g.addColorStop(0,'rgba(14,165,233,0.18)'); g.addColorStop(1,'rgba(14,165,233,0)'); return g; };
+
+// ── Health Vitals Trend — dynamic period switcher ──
+const vitalsData = {
+  '6m': {
+    subtitle: 'Last 6 months — Blood pressure & Heart rate',
+    labels: ['Feb','Mar','Apr','May','Jun','Jul'],
+    systolic: [132, 130, 128, 135, 129, 128],
+    heartRate: [78,  76,  74,  80,  75,  74]
+  },
+  '3m': {
+    subtitle: 'Last 3 months — Blood pressure & Heart rate',
+    labels: ['May','Jun','Jul'],
+    systolic: [135, 129, 128],
+    heartRate: [80,  75,  74]
+  },
+  '1y': {
+    subtitle: 'Last 12 months — Blood pressure & Heart rate',
+    labels: ['Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul'],
+    systolic: [138, 136, 134, 133, 131, 132, 130, 128, 135, 129, 128, 126],
+    heartRate: [82,  80,  79,  77,  76,  78,  76,  74,  80,  75,  74,  72]
+  }
+};
+
+const vitalsChart = new Chart(document.getElementById('vitalsChart'), {
+  type: 'line',
+  data: {
+    labels: vitalsData['6m'].labels,
+    datasets: [
+      { label: 'Systolic BP', data: vitalsData['6m'].systolic, borderColor: green, backgroundColor: ctx => gA(ctx.chart.ctx), borderWidth: 2.5, tension: 0.4, fill: true, pointBackgroundColor: green, pointRadius: 4, pointHoverRadius: 6 },
+      { label: 'Heart Rate',  data: vitalsData['6m'].heartRate, borderColor: teal,  backgroundColor: ctx => bA(ctx.chart.ctx), borderWidth: 2.5, tension: 0.4, fill: true, pointBackgroundColor: teal,  pointRadius: 4, pointHoverRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom' }, tooltip: { mode: 'index', intersect: false } },
+    scales: { y: { grid: { color: 'rgba(0,0,0,0.04)' } } },
+    animation: { duration: 600, easing: 'easeInOutQuart' }
+  }
+});
+
+document.getElementById('vitalsRangeSelect').addEventListener('change', function() {
+  const d = vitalsData[this.value];
+  vitalsChart.data.labels = d.labels;
+  vitalsChart.data.datasets[0].data = d.systolic;
+  vitalsChart.data.datasets[1].data = d.heartRate;
+  const sub = document.querySelector('#sec-overview .card-subtitle');
+  if (sub) sub.textContent = d.subtitle;
+  vitalsChart.update();
+});
+
+// Health Donut
+new Chart(document.getElementById('healthDonut'), {
+  type: 'doughnut',
+  data: { labels: ['Excellent','Good','Monitor','Risk'],
+    datasets: [{ data: [35,42,16,7], backgroundColor: ['#16a34a', green, amber, '#dc2626'], borderWidth: 0, hoverOffset: 6 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => c.label + ': ' + c.raw + '%' } } }, cutout: '68%' }
+});
+
+// Appointment Month Chart
+new Chart(document.getElementById('aptMonthChart'), {
+  type: 'bar',
+  data: { labels: months,
+    datasets: [{ label: 'Appointments', data: [3,5,4,6,4,3], backgroundColor: green + 'cc', borderRadius: 8, borderSkipped: false }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.04)' } } } }
+});
+
+// Appointment Status Doughnut
+new Chart(document.getElementById('aptStatusChart'), {
+  type: 'doughnut',
+  data: { labels: ['Completed','Upcoming','Cancelled'],
+    datasets: [{ data: [24,3,1], backgroundColor: [green, teal, '#dc2626'], borderWidth: 0, hoverOffset: 6 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
+});
+
+// BP Chart
+new Chart(document.getElementById('bpChart'), {
+  type: 'line',
+  data: { labels: months,
+    datasets: [
+      { label: 'Systolic', data: [132,130,128,135,129,128], borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.08)', borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 4 },
+      { label: 'Diastolic', data: [84,83,82,86,83,82], borderColor: purple, backgroundColor: 'rgba(139,92,246,0.08)', borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 4 }
+    ]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { grid: { color: 'rgba(0,0,0,0.04)' } } } }
+});
+
+// Glucose Chart
+new Chart(document.getElementById('glucoseChart'), {
+  type: 'line',
+  data: { labels: months, datasets: [{ label: 'Fasting Glucose (mg/dL)', data: [115,112,110,118,109,108], borderColor: amber, backgroundColor: 'rgba(245,158,11,0.1)', borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 4 }] },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(0,0,0,0.04)' } } } }
+});
+
+// Weight Chart
+new Chart(document.getElementById('weightChart'), {
+  type: 'bar',
+  data: { labels: months, datasets: [{ label: 'Weight (kg)', data: [78,77.5,77,76.8,76.5,76.2], backgroundColor: teal + 'cc', borderRadius: 6, borderSkipped: false }] },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 74, grid: { color: 'rgba(0,0,0,0.04)' } } } }
+});
+
+// Heart Rate Chart
+new Chart(document.getElementById('hrChart'), {
+  type: 'line',
+  data: { labels: months, datasets: [{ label: 'Heart Rate (bpm)', data: [78,76,74,80,75,74], borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.08)', borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 4 }] },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(0,0,0,0.04)' } } } }
+});
+
+// Sleep Chart
+new Chart(document.getElementById('sleepChart'), {
+  type: 'bar',
+  data: { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets: [{ label: 'Hours', data: [7,6.5,7.5,6,7,8,7.5], backgroundColor: purple + 'cc', borderRadius: 6, borderSkipped: false }] },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 4, max: 10, grid: { color: 'rgba(0,0,0,0.04)' } } } }
+});
+
+// Billing Chart
+new Chart(document.getElementById('billingChart'), {
+  type: 'bar',
+  data: { labels: months, datasets: [
+      { label: 'Total Amount', data: [4200,3800,5500,4100,3200,4000], backgroundColor: amber + 'cc', borderRadius: 6, borderSkipped: false },
+      { label: 'Insurance Covered', data: [1680,1520,2200,1640,1280,1600], backgroundColor: green + 'cc', borderRadius: 6, borderSkipped: false }
+    ]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.04)' } } } }
+});
+
+// Expense Donut
+new Chart(document.getElementById('expenseDonut'), {
+  type: 'doughnut',
+  data: { labels: ['Consultations','Lab Tests','Medications','Procedures'],
+    datasets: [{ data: [40,28,18,14], backgroundColor: [green, teal, purple, amber], borderWidth: 0, hoverOffset: 6 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
+});
+</script>
+</body>
+</html>
+

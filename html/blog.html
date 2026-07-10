@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - STACKLY Healthcare</title>
+    <meta name="description" content="Expert perspectives on medical technology, clinical best practices, and the future of diagnostic equipment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link rel="stylesheet" href="../css/blog.css?v=3">
+</head>
+<body class="blog-page">
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="page-scroll-indicator"></div>
+    </div>
+
+    <div class="site-wrapper">
+
+        <!-- ===== NAVBAR ===== -->
+        <header class="navbar-wrapper" id="blog-navbar">
+            <div class="navbar-pill" id="navbar-pill-element">
+                <a href="index.html" class="navbar-brand">
+                    <img src="../assets/home/logo black.webp" alt="STACKLY Logo" class="brand-logo-img">
+                </a>
+                <nav class="navbar-links" id="main-nav-links">
+                    <a href="index.html"   class="nav-item"        id="nav-item-home">Home</a>
+                    <a href="about.html"   class="nav-item"        id="nav-item-about">About us</a>
+                    <a href="service.html" class="nav-item"        id="nav-item-services">Service</a>
+                    <a href="blog.html"    class="nav-item active" id="nav-item-blog">Blog</a>
+                    <a href="contact.html"     class="nav-item"        id="nav-item-contact">Contact</a>
+                    <!-- Mobile Nav Actions -->
+                    <div class="mobile-nav-actions">
+                        <a href="login.html" class="btn-login">Login</a>
+                        <a href="signup.html" class="btn-signup">Signup</a>
+                    </div>
+                </nav>
+                <div class="navbar-actions">
+                    <a href="login.html"  class="btn-login"  id="btn-navbar-login">Login</a>
+                    <a href="signup.html" class="btn-signup" id="btn-navbar-signup">Signup</a>
+                    <button class="menu-hamburger" id="nav-menu-hamburger"
+                            aria-label="Toggle Navigation Menu" aria-expanded="false">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== BLOG HERO SECTION — Dynamic Sliding ===== -->
+        <section class="blog-hero" id="blog-hero">
+
+            <!-- ── Slide backgrounds (one per topic) ── -->
+            <div class="bh-slides" aria-hidden="true">
+                <!-- Base background image (always visible) -->
+                <div class="bh-bg-img"></div>
+                <!-- Per-topic colour overlays crossfade on top -->
+                <div class="bh-slide bh-slide-all   bh-slide-active"></div>
+                <div class="bh-slide bh-slide-imaging"></div>
+                <div class="bh-slide bh-slide-monitoring"></div>
+                <div class="bh-slide bh-slide-ai"></div>
+                <div class="bh-slide bh-slide-wellness"></div>
+                <div class="bh-bg-overlay"></div>
+                <!-- Animated particles -->
+                <div class="bh-particle bh-p1"></div>
+                <div class="bh-particle bh-p2"></div>
+                <div class="bh-particle bh-p3"></div>
+                <div class="bh-particle bh-p4"></div>
+            </div>
+
+            <!-- Main content -->
+            <div class="bh-inner">
+
+                <!-- Eyebrow label — updates per topic -->
+                <div class="bh-eyebrow" id="bh-eyebrow">
+                    <span class="bh-eyebrow-dot"></span>
+                    <span id="bh-eyebrow-text">Clinical Insights</span>
+                    <span class="bh-eyebrow-line"></span>
+                </div>
+
+                <!-- Heading — crossfades on tab switch -->
+                <h1 class="bh-heading" id="bh-heading">
+                    <span class="bh-word bh-w1" id="bh-title-line1">The Stackly</span>
+                    <span class="bh-word bh-w2"><em class="bh-accent bh-accent-all" id="bh-title-line2">Journal</em></span>
+                </h1>
+
+                <!-- Animated underline -->
+                <div class="bh-heading-line" id="bh-heading-line"></div>
+
+                <!-- Description -->
+                <p class="bh-desc" id="bh-desc">
+                    Expert perspectives on medical technology, clinical best practices,<br>
+                    and the future of diagnostic equipment.
+                </p>
+
+                <!-- Topic filter pills -->
+                <div class="bh-filters" id="bh-filters">
+                    <button class="bh-filter active" data-filter="all">All topics</button>
+                    <button class="bh-filter" data-filter="imaging">Imaging</button>
+                    <button class="bh-filter" data-filter="monitoring">Monitoring</button>
+                    <button class="bh-filter" data-filter="ai">AI in medicine</button>
+                    <button class="bh-filter" data-filter="wellness">Wellness</button>
+                </div>
+            </div>
+
+            <!-- Stats bar at hero bottom -->
+            <div class="bh-stats-bar" id="bh-stats-bar">
+                <div class="bh-stat">
+                    <span class="bh-stat-num" data-target="120">0</span><span class="bh-stat-suf">+</span>
+                    <span class="bh-stat-label">Articles Published</span>
+                </div>
+                <div class="bh-stat-div"></div>
+                <div class="bh-stat">
+                    <span class="bh-stat-num" data-target="48">0</span><span class="bh-stat-suf">K</span>
+                    <span class="bh-stat-label">Monthly Readers</span>
+                </div>
+                <div class="bh-stat-div"></div>
+                <div class="bh-stat">
+                    <span class="bh-stat-num" data-target="35">0</span><span class="bh-stat-suf">+</span>
+                    <span class="bh-stat-label">Expert Contributors</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ── Inline hero slide styles ── -->
+        <style>
+        /* ── Slides container (matches section size) ── */
+        .bh-slides { position:absolute; inset:0; z-index:0; }
+
+        /* ── Base background image ── */
+        #blog-hero .bh-bg-img {
+            position:absolute; inset:0;
+            background-image: url('../assets/blog/55f9e1227f3447f42e5caef82894f95ca3538d72.webp');
+            background-size:cover; background-position:center;
+            transform:scale(1.06);
+            animation: bh-bg-zoom 22s ease-in-out infinite alternate;
+        }
+
+        /* ── Per-topic colour overlays (on top of image via multiply) ── */
+        .bh-slide  { position:absolute; inset:0; opacity:0; transition:opacity 0.7s ease; mix-blend-mode:multiply; }
+        .bh-slide-active { opacity:1; }
+
+        .bh-slide-all        { background: linear-gradient(135deg,rgba(7,21,33,0.85) 0%,rgba(10,42,58,0.8) 50%,rgba(6,52,68,0.85) 100%); mix-blend-mode:normal; }
+        .bh-slide-imaging    { background: linear-gradient(135deg,rgba(7,21,33,0.85) 0%,rgba(13,31,60,0.85) 50%,rgba(16,36,86,0.9) 100%); mix-blend-mode:normal; }
+        .bh-slide-monitoring { background: linear-gradient(135deg,rgba(7,21,33,0.85) 0%,rgba(26,18,37,0.85) 50%,rgba(38,22,74,0.9) 100%); mix-blend-mode:normal; }
+        .bh-slide-ai         { background: linear-gradient(135deg,rgba(7,21,33,0.85) 0%,rgba(10,36,24,0.85) 50%,rgba(14,51,34,0.9) 100%); mix-blend-mode:normal; }
+        .bh-slide-wellness   { background: linear-gradient(135deg,rgba(7,21,33,0.85) 0%,rgba(42,16,16,0.85) 50%,rgba(61,22,22,0.9) 100%); mix-blend-mode:normal; }
+
+        /* ── Hero text crossfade ── */
+        .bh-inner { position:relative; z-index:2; }
+        #bh-eyebrow, #bh-heading, #bh-desc {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .bh-hero-changing #bh-eyebrow,
+        .bh-hero-changing #bh-heading,
+        .bh-hero-changing #bh-desc {
+            opacity:0; transform:translateY(12px);
+        }
+
+        /* ── Active filter accent colours ── */
+        .bh-filter { transition: background 0.3s, color 0.3s, border-color 0.3s; }
+        .bh-filter[data-filter="imaging"].active    { background:#1e40af; border-color:#1e40af; }
+        .bh-filter[data-filter="monitoring"].active { background:#6d28d9; border-color:#6d28d9; }
+        .bh-filter[data-filter="ai"].active         { background:#065f46; border-color:#065f46; }
+        .bh-filter[data-filter="wellness"].active   { background:#991b1b; border-color:#991b1b; }
+
+        /* Spin keyframe for send button */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        </style>
+
+        <!-- ── Hero slide script ── -->
+        <script>
+        (function(){
+            const slides = {
+                all:        { eyebrow:'Clinical Insights',    line1:'The Stackly',       line2:'Journal',       desc:'Expert perspectives on medical technology, clinical best practices,<br>and the future of diagnostic equipment.' },
+                imaging:    { eyebrow:'Radiology & Imaging',  line1:'Advanced',          line2:'Imaging',       desc:'Discover breakthroughs in MRI, CT scan, ultrasound and next-generation<br>diagnostic imaging technologies.' },
+                monitoring: { eyebrow:'Patient Monitoring',   line1:'Real-Time',         line2:'Monitoring',    desc:'Stay updated on the latest wearable sensors, ICU monitoring systems<br>and remote patient-tracking innovations.' },
+                ai:         { eyebrow:'Artificial Intelligence',line1:'AI in',            line2:'Medicine',      desc:'Explore how machine learning, NLP and predictive analytics are<br>transforming clinical decision-making worldwide.' },
+                wellness:   { eyebrow:'Health & Wellness',    line1:'Your Path to',      line2:'Wellness',      desc:'Practical guides on preventive care, mental health, nutrition<br>and sustainable lifestyle strategies for better living.' }
+            };
+
+            const hero       = document.getElementById('blog-hero');
+            const eyebrowEl  = document.getElementById('bh-eyebrow-text');
+            const line1El    = document.getElementById('bh-title-line1');
+            const line2El    = document.getElementById('bh-title-line2');
+            const descEl     = document.getElementById('bh-desc');
+            const allBgSlides= document.querySelectorAll('.bh-slide');
+            const filters    = document.querySelectorAll('.bh-filter');
+
+            function switchSlide(key){
+                const data = slides[key];
+                // fade out text
+                hero.classList.add('bh-hero-changing');
+                // crossfade backgrounds
+                allBgSlides.forEach(s => s.classList.remove('bh-slide-active'));
+                const target = document.querySelector('.bh-slide-'+key);
+                if(target) target.classList.add('bh-slide-active');
+
+                setTimeout(()=>{
+                    eyebrowEl.textContent   = data.eyebrow;
+                    line1El.textContent     = data.line1;
+                    line2El.innerHTML       = data.line2;
+                    line2El.className       = 'bh-accent bh-accent-' + key;
+                    descEl.innerHTML        = data.desc;
+                    hero.classList.remove('bh-hero-changing');
+                }, 400);
+            }
+
+            filters.forEach(btn => {
+                btn.addEventListener('click', function(){
+                    filters.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    switchSlide(this.dataset.filter);
+                });
+            });
+        })();
+        </script>
+
+
+
+        <!-- ===== BLOG FEATURED ARTICLES SECTION ===== -->
+        <section class="blog-posts-section" id="blog-articles">
+            <div class="bp-inner">
+
+                <!-- Section Header -->
+                <div class="bp-header" id="bp-header">
+                    <span class="bp-eyebrow">
+                        <span class="bp-eyebrow-dot"></span>
+                        Latest from the Journal
+                    </span>
+                    <h2 class="bp-heading">
+                        <span class="bp-hline bp-hline-1">Insights shaping</span>
+                        <span class="bp-hline bp-hline-2">modern <em class="bp-accent">healthcare</em></span>
+                    </h2>
+                    <div class="bp-heading-bar"></div>
+                </div>
+
+                <!-- Post 1: image LEFT, text RIGHT -->
+                <div class="bp-post bp-post-left" id="bp-post-1">
+                    <div class="bp-post-img-col">
+                        <div class="bp-post-img-frame" data-tilt>
+                            <img src="../assets/blog/f99b8cae2b4960fbfd0029b9a536535f6d680d96.webp"
+                                 alt="Smart Patient Monitoring Systems" class="bp-post-img">
+                            <div class="bp-post-img-overlay"></div>
+                            <span class="bp-post-img-tag">Medical Devices</span>
+                            <!-- Corner brackets -->
+                            <div class="bp-corner bp-c-tl"></div>
+                            <div class="bp-corner bp-c-br"></div>
+                        </div>
+                    </div>
+                    <div class="bp-post-text-col">
+                        <span class="bp-post-cat">Medical Devices</span>
+                        <h2 class="bp-post-title">
+                            Smart Patient
+                            <em class="bp-post-accent">Monitoring Systems</em>
+                        </h2>
+                        <p class="bp-post-desc">
+                            Stackly medical devices enable continuous patient monitoring with
+                            accurate real-time healthcare insights. Our next-generation sensors
+                            deliver clinical-grade precision outside the traditional hospital setting.
+                        </p>
+                        <div class="bp-post-meta">
+                            <span class="bp-meta-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                6 min read
+                            </span>
+                            <span class="bp-meta-sep">·</span>
+                            <span>June 28, 2025</span>
+                        </div>
+                        <a href="404.html" class="bp-post-link">
+                            Read Article
+                            <span class="bp-post-link-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Post 2: text LEFT, image RIGHT -->
+                <div class="bp-post bp-post-right" id="bp-post-2">
+                    <div class="bp-post-text-col">
+                        <span class="bp-post-cat">Health Innovation</span>
+                        <h2 class="bp-post-title">
+                            AI Assisted Diagnostic
+                            <em class="bp-post-accent">Equipment</em>
+                        </h2>
+                        <p class="bp-post-desc">
+                            Stackly medical devices enable continuous patient monitoring with
+                            accurate real-time healthcare insights. AI-powered diagnostics are
+                            redefining the speed and accuracy of clinical decisions at scale.
+                        </p>
+                        <div class="bp-post-meta">
+                            <span class="bp-meta-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                8 min read
+                            </span>
+                            <span class="bp-meta-sep">·</span>
+                            <span>June 20, 2025</span>
+                        </div>
+                        <a href="404.html" class="bp-post-link">
+                            Read Article
+                            <span class="bp-post-link-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="bp-post-img-col">
+                        <div class="bp-post-img-frame" data-tilt>
+                            <img src="../assets/blog/86e1cc11363514040275fab8e9b7203d5b6f743e.webp"
+                                 alt="AI Assisted Diagnostic Equipment" class="bp-post-img">
+                            <div class="bp-post-img-overlay"></div>
+                            <span class="bp-post-img-tag">AI Innovation</span>
+                            <div class="bp-corner bp-c-tl"></div>
+                            <div class="bp-corner bp-c-br"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 3: image LEFT, text RIGHT -->
+                <div class="bp-post bp-post-left" id="bp-post-3">
+                    <div class="bp-post-img-col">
+                        <div class="bp-post-img-frame" data-tilt>
+                            <img src="../assets/blog/211327a0c3135ad165697da68ce9e362ad9776ef.webp"
+                                 alt="Electronic Health Records" class="bp-post-img">
+                            <div class="bp-post-img-overlay"></div>
+                            <span class="bp-post-img-tag">Patient Care</span>
+                            <div class="bp-corner bp-c-tl"></div>
+                            <div class="bp-corner bp-c-br"></div>
+                        </div>
+                    </div>
+                    <div class="bp-post-text-col">
+                        <span class="bp-post-cat">Patient Care</span>
+                        <h2 class="bp-post-title">
+                            Electronic Health
+                            <em class="bp-post-accent">Records</em>
+                        </h2>
+                        <p class="bp-post-desc">
+                            Digital healthcare systems improve patient safety and hospital workflow
+                            efficiency. Modern EHR platforms are bridging the gap between clinical
+                            teams and enabling seamless, data-driven care.
+                        </p>
+                        <div class="bp-post-meta">
+                            <span class="bp-meta-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                5 min read
+                            </span>
+                            <span class="bp-meta-sep">·</span>
+                            <span>June 14, 2025</span>
+                        </div>
+                        <a href="404.html" class="bp-post-link">
+                            Read Article
+                            <span class="bp-post-link-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div><!-- end .site-wrapper -->
+
+    <!-- ===== LATEST ARTICLES SECTION ===== -->
+    <section class="blog-latest-section" id="blog-latest">
+        <div class="bl-inner">
+
+            <!-- Section Header -->
+            <div class="bl-header" id="bl-header">
+                <span class="bl-eyebrow">
+                    <span class="bl-eyebrow-dot"></span>
+                    Latest Articles
+                </span>
+                <h2 class="bl-heading">
+                    <span class="bl-hline bl-hline-1">Explore our most</span>
+                    <span class="bl-hline bl-hline-2">recent <em class="bl-accent">publications</em></span>
+                </h2>
+                <div class="bl-heading-bar"></div>
+                <p class="bl-subtext">
+                    Curated reads from our editorial team — evidence-based, peer-reviewed,
+                    and written for both clinicians and curious minds.
+                </p>
+            </div>
+
+            <!-- Cards grid -->
+            <div class="bl-cards-grid">
+
+                <!-- Card 1 -->
+                <div class="bl-card" id="bl-card-1" style="--bl-delay:0.08s">
+                    <div class="bl-card-img-wrap">
+                        <img src="../assets/blog/7a8acf3d97af7ead39198c77423dbd097dc9482e.webp"
+                             alt="ISO 13485 Compliance" class="bl-card-img">
+                        <div class="bl-card-img-overlay"></div>
+                        <!-- Hover shine sweep -->
+                        <div class="bl-card-shine"></div>
+                    </div>
+                    <div class="bl-card-body">
+                        <span class="bl-card-tag">Compliance</span>
+                        <h3 class="bl-card-title">
+                            ISO 13485:2016 — A Practical Guide for Hospital Procurement Teams
+                        </h3>
+                        <p class="bl-card-excerpt">
+                            Understanding what ISO 13485 certification means for medical device
+                            suppliers and what questions to ask during procurement.
+                        </p>
+                        <div class="bl-card-footer">
+                            <span class="bl-card-date">Jan 10, 2026 · 9 min</span>
+                            <a href="404.html" class="bl-card-read">
+                                Read
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Number badge -->
+                    <div class="bl-card-number">01</div>
+                    <!-- Bottom bar sweep -->
+                    <div class="bl-card-bar"></div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bl-card" id="bl-card-2" style="--bl-delay:0.2s">
+                    <div class="bl-card-img-wrap">
+                        <img src="../assets/blog/9fb3dbe5b1acf7350b2e7ddda79665f6032eda92.webp"
+                             alt="Point-of-Care Ultrasound" class="bl-card-img">
+                        <div class="bl-card-img-overlay"></div>
+                        <div class="bl-card-shine"></div>
+                    </div>
+                    <div class="bl-card-body">
+                        <span class="bl-card-tag">Imaging</span>
+                        <h3 class="bl-card-title">
+                            Point-of-Care Ultrasound: Why Every Emergency Department Needs It
+                        </h3>
+                        <p class="bl-card-excerpt">
+                            POCUS has transformed emergency diagnostics. We examine the evidence,
+                            training requirements, and ROI for ED adoption.
+                        </p>
+                        <div class="bl-card-footer">
+                            <span class="bl-card-date">Dec 10, 2025 · 9 min</span>
+                            <a href="404.html" class="bl-card-read">
+                                Read
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bl-card-number">02</div>
+                    <div class="bl-card-bar"></div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bl-card" id="bl-card-3" style="--bl-delay:0.32s">
+                    <div class="bl-card-img-wrap">
+                        <img src="../assets/blog/145e77fa7940b904685cc5311b75cbdefca280e7.webp"
+                             alt="AI Predictive Maintenance" class="bl-card-img">
+                        <div class="bl-card-img-overlay"></div>
+                        <div class="bl-card-shine"></div>
+                    </div>
+                    <div class="bl-card-body">
+                        <span class="bl-card-tag">AI in Medicine</span>
+                        <h3 class="bl-card-title">
+                            Predictive Maintenance: Using IoT and AI to Prevent Device Downtime
+                        </h3>
+                        <p class="bl-card-excerpt">
+                            How connected medical devices and machine learning algorithms are
+                            eliminating unplanned equipment failures before they happen.
+                        </p>
+                        <div class="bl-card-footer">
+                            <span class="bl-card-date">Dec 10, 2025 · 9 min</span>
+                            <a href="404.html" class="bl-card-read">
+                                Read
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bl-card-number">03</div>
+                    <div class="bl-card-bar"></div>
+                </div>
+
+            </div><!-- end .bl-cards-grid -->
+
+            <!-- CTA row -->
+            <div class="bl-cta-row" id="bl-cta-row">
+                <a href="404.html" class="bl-btn-primary">
+                    More Articles
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="404.html" class="bl-btn-outline">Learn More</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== CTA BANNER ===== -->
+    <section class="cta-banner-section" id="cta-banner-blog">
+        <div class="cta-card reveal-scroll-up">
+            <div class="cta-grid-overlay"></div>
+            <div class="cta-blob cta-blob-1"></div>
+            <div class="cta-blob cta-blob-2"></div>
+            <div class="cta-text-col">
+                <h2 class="cta-banner-heading">Begin your journey<br>to better health with <em>Stackly</em></h2>
+                <a href="404.html" class="cta-banner-btn">
+                    <span>Book Appointment</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+            <div class="cta-image-col">
+                <img src="../assets/home/154170eaabd970e8040808a653567478e1baf449.webp" alt="Healthcare Professional" class="cta-doctor-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-bg-anim"></div>
+        <div class="footer-inner">
+            <div class="footer-col footer-brand-col">
+                <a href="index.html" class="footer-logo-link">
+                    <img src="../assets/home/logo black.webp" alt="Stackly Logo" class="footer-logo">
+                </a>
+                <p class="footer-tagline">At Stackly, we deliver smarter healthcare solutions focused on trust, innovation, and patient wellbeing.</p>
+                <div class="footer-contact-details">
+                    <a href="tel:+18005551234" class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17.92z"/></svg>
+                        +1 (800) 555-1234
+                    </a>
+                    <a href="mailto:support@stackly.com" class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        support@stackly.com
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col footer-office-col">
+                <h4 class="footer-col-title">Office</h4>
+                <address class="footer-address">India —<br>45 Health Street,<br>Bangalore 560001</address>
+                <a href="mailto:info@stacklyhealth.com" class="footer-office-link">info@stacklyhealth.com</a>
+                <a href="tel:+919876543210" class="footer-office-link">+91 98765 43210</a>
+            </div>
+            <div class="footer-col footer-links-col">
+                <h4 class="footer-col-title">Links</h4>
+                <nav class="footer-nav">
+                    <a href="index.html" class="footer-nav-link">Home</a>
+                    <a href="about.html" class="footer-nav-link">About us</a>
+                    <a href="service.html" class="footer-nav-link">Service</a>
+                    <a href="blog.html" class="footer-nav-link">Blog</a>
+                    <a href="contact.html" class="footer-nav-link">Contact</a>
+                    <a href="login.html" class="footer-nav-link">Login</a>
+                    <a href="signup.html" class="footer-nav-link">Signup</a>
+                </nav>
+            </div>
+            <div class="footer-col footer-social-col">
+                <h4 class="footer-col-title">Follow us</h4>
+                <div class="footer-social-icons">
+                    <a href="404.html" class="footer-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="404.html" class="footer-social-btn" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="404.html" class="footer-social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="404.html" class="footer-social-btn" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58z"/><polygon fill="currentColor" stroke="none" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2025 Stackly Health. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a><span>·</span><a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/blog.js"></script>
+</body>
+</html>
+
+
